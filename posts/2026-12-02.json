@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-02",
+  "title": "Gemini 上车读邮件，AWS 把 AI 放进文档、表格和幻灯片",
+  "intro": "今天看四条实用更新。从开车时听邮件，到团队拆分项目任务，再到用一句话翻找图片和视频，哪些已经开始推出、哪些还要等预览，都写在下面。",
+  "items": [
+    {
+      "title": "Gemini 上车后能读邮件，还能按邮件改日程",
+      "what": "Google 12 月 1 日宣布，Android Auto 上的 Gemini 可以用语音查看收件箱、总结长邮件、给重要邮件加星标，也可以根据邮件里的变更改日程。需要 Android 11 或更新版本，且所在地区同时支持 Android Auto 和 Gemini。",
+      "meaning": "经常开车跑客户的人可以先听会议时间有没有变，再决定要不要处理。车上有乘客时，留意邮件摘要也会被听见。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google Android 12 月更新",
+          "url": "https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/"
+        }
+      ],
+      "image": "img/2026-12-02/google.jpg",
+      "image_credit": "Google Android 官方公告"
+    },
+    {
+      "title": "AWS Quick 加入文档、表格和幻灯片，文档先开放预览",
+      "what": "AWS 11 月 30 日公布 Quick Docs、Quick Sheets 和 Quick Slides。团队可以在同一工作区和 AI 一起编辑业务材料。官方计划 12 月开放 Quick Docs 预览，表格和幻灯片预览排在 2027 年 1 月。",
+      "meaning": "如果周报要在几张表和几份文档之间来回搬，可以先选一份低敏周报试跑，检查数字能否追溯到原表，再决定要不要扩大使用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Amazon 官方公告",
+          "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+        }
+      ],
+      "image": "img/2026-12-02/aws.jpg",
+      "image_credit": "Amazon 官方公告"
+    },
+    {
+      "title": "Claude Projects 向团队版和企业版推出测试",
+      "what": "Anthropic 11 月 30 日宣布，新版 Projects 向 Team 和 Enterprise 推出测试。项目有一个主对话，Claude 会把研究、文档、代码等工作分到不同线程，项目决策可供后续工作使用。符合条件的 Team 组织从 12 月 9 日起陆续默认开启，Enterprise 由管理员开启。",
+      "meaning": "团队可以用一个真实项目试试，例如让资料调研、写稿和代码验证同时进行，看看能否减少重复交代背景。试用时也要留意用量，官方说 Projects 会更快消耗额度。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic 官方公告",
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+        }
+      ],
+      "image": "img/2026-12-02/claude.jpg",
+      "image_credit": "Anthropic 官方公告"
+    },
+    {
+      "title": "Mistral 开放 Clipstral，用一句话搜图片和视频",
+      "what": "Mistral 11 月 30 日发布 Clipstral。模型约 12.4 亿参数，把图像、视频片段和多语言文字放到同一套检索索引里，权重和推理代码以 Apache 2.0 发布。",
+      "meaning": "有大量未标注照片和片段的团队，可以试试搜索「夜景里有黄色招牌」这类描述。先用自家素材测中文搜索的命中率，再决定是否接入素材库。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Mistral 官方发布",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+        }
+      ],
+      "image": "img/2026-12-02/mistral.jpg",
+      "image_credit": "Mistral 官方公告"
+    }
+  ]
+}
