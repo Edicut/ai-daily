@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-04",
+  "title": "Gemini 实时翻译提速，Meta 开卖口袋 AI",
+  "intro": "今天看四项更新。语音翻译、口袋设备、主动助手与企业数据口径，各自适合什么场景？",
+  "items": [
+    {
+      "title": "Gemini 实时翻译提速，支持 70 多种语言",
+      "what": "Google 12 月 2 日推出 Gemini 4 Live 和 Gemini 4 Live Translate。前者侧重语音对话，已上线 Gemini 应用，后者侧重实时语音翻译，正陆续进入 Google 翻译和 Meet。两个模型也在 Google AI Studio 与 Gemini Live API 推出。",
+      "meaning": "跨语言沟通时，可以试试把常见的产品介绍和术语放进实际对话，重点检查人名、数字和专业词是否译对。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google 官方公告",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        }
+      ],
+      "image": "img/2026-12-04/gemini.jpg",
+      "image_credit": "Google 官方公告"
+    },
+    {
+      "title": "Meta 的口袋 AI 设备 Muse Charm 开卖",
+      "what": "Meta 12 月 3 日宣布 Muse Charm 登陆 Meta Lab 门店。售价 299 美元，首批限量，在美国向年满 18 岁的人销售。用户可以拿着小设备与自己的 Muse 助手对话，并自定义它的名字、外观和声音。",
+      "meaning": "如果已经习惯用手机和 AI 对话，这类设备提供了一个独立入口。是否值得多带一件设备，取决于你实际会在什么场景用到它。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Meta 官方公告",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+        }
+      ],
+      "image": "img/2026-12-04/muse.jpg",
+      "image_credit": "Meta 官方公告"
+    },
+    {
+      "title": "ChatGPT Plus 在支持地区可使用主动助手 dots",
+      "what": "OpenAI 12 月 2 日宣布，成年 Plus 用户在支持地区可使用 dots。用户可以连接获准的应用，让助手按安排整理信息，例如从日历和邮件准备每日简报。",
+      "meaning": "想省掉每天重复查日程的时间，可以先用一个低敏场景试跑，例如只汇总当天会议，再检查每条提醒能否对应回原始事件。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "OpenAI 官方公告",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        }
+      ],
+      "image": "img/2026-12-04/dots.jpg",
+      "image_credit": "OpenAI 官方公告"
+    },
+    {
+      "title": "AWS Context 正式可用，让 AI 查到公司的数据口径",
+      "what": "AWS 12 月 1 日宣布 AWS Context 正式可用，12 月 2 日进一步介绍其用法。服务连接已有数据和文档，建立业务术语、计算口径与数据来源的关系。它已在美国东部弗吉尼亚北部、美国西部俄勒冈和欧洲爱尔兰的 AWS 区域开放。",
+      "meaning": "例如，让 AI 查询「活跃客户」前，先让它找到团队定义和原始报表。企业可从一项内部指标开始，检查回答能否追溯到来源。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "AWS 官方公告",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/"
+        },
+        {
+          "name": "AWS 12 月 2 日技术介绍",
+          "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/"
+        }
+      ],
+      "image": "img/2026-12-04/aws.jpg",
+      "image_credit": "AWS 官方技术博客配图"
+    }
+  ]
+}
