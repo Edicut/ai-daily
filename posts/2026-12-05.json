@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-05",
+  "title": "在剪辑时间线里叫 AI 做动效，把商品图只改一处",
+  "intro": "今天看四件事：剪辑软件开始分工做动效，修图可以圈定范围，音乐平台调整全 AI 曲目分成，研究团队测试助手越界时怎样叫停。",
+  "items": [
+    {
+      "title": "Premiere 测试让 AI 跨软件做动效",
+      "what": "12 月 4 日，Adobe 公布剪辑助手联动测试。在已保存的 Premiere 序列里描述动效，After Effects 会建立合成，剪辑时间线会接入结果。",
+      "meaning": "剪片时可以直接交代姓名条的文字、停留时间和入场方式。交付后还能改字，因为合成里保留了文字和形状图层。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Adobe 产品团队",
+          "url": "https://community.adobe.com/announcements-732/now-in-beta-agentic-collaboration-in-premiere-between-premiere-and-after-effects-ai-assistants-1659190"
+        }
+      ],
+      "image": "img/2026-12-05/1.jpg",
+      "image_credit": "本刊绘制 · 示意图"
+    },
+    {
+      "title": "FLUX 3.1 可以只改圈出的那把椅子",
+      "what": "Black Forest Labs 12 月 3 日上线 FLUX 3.1 Image，网页 Image Studio 和开发接口均可用。官方用一排蓝色座椅演示：刷选其中一把，就能把它改成黄色。",
+      "meaning": "做商品配色图时，可以检查改色后旁边的商品、文字和阴影是否保留。开发接口按一百万像素计，快速模式每张 0.015 美元，质量模式每张 0.030 美元。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Black Forest Labs",
+          "url": "https://bfl.ai/blog/flux-3-1"
+        }
+      ],
+      "image": "img/2026-12-05/2.jpg",
+      "image_credit": "本刊绘制 · 示意图"
+    },
+    {
+      "title": "YouTube 调整全 AI 音乐的订阅分成",
+      "what": "YouTube 12 月 4 日宣布正逐步将完全由 AI 生成的曲目排除在音乐订阅分成之外，并开始向艺人及其代表推出歌声识别工具。",
+      "meaning": "对做音乐的人，订阅分成和作品标注要分开看。AI 在创作中发挥重要作用的歌曲会有标注，订阅分成这次调整针对全 AI 曲目。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "YouTube 官方博客",
+          "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+        }
+      ],
+      "image": "img/2026-12-05/3.jpg",
+      "image_credit": "本刊绘制 · 示意图"
+    },
+    {
+      "title": "Anthropic 测试让 AI 助手碰到标记就停下",
+      "what": "Anthropic 12 月 3 日公布研究，在敏感工作区附近放置可识别标记。助手读取标记、标记进入模型请求时，检查机制可中止这次响应。",
+      "meaning": "给助手接入公司文件时，这提供了一层可测试的保护。团队要检查它是否会经过放标记的位置，并保留原有访问权限控制。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic 研究团队",
+          "url": "https://www.anthropic.com/research/honeytokens"
+        }
+      ],
+      "image": "img/2026-12-05/4.jpg",
+      "image_credit": "本刊绘制 · 示意图"
+    }
+  ]
+}
