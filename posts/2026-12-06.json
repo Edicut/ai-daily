@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "title": "AI 查出加密弱点，Qwen4 开源小模型",
-  "intro": "今天看四件事：两家 AI 公司提醒加密要换代，Qwen4 首个开源模型每次只激活 3B 参数，预测模型能读懂一句话的背景，ComfyUI 本地版能让 AI 搭工作流。",
+  "intro": "今天看五件事：两家 AI 公司提醒加密要换代，Qwen4 首个开源模型每次只激活 3B 参数，预测模型能读懂一句话的背景，ComfyUI 本地版能让 AI 搭工作流，DeepMind 公开近 2.8 万篇论文的 Lean 形式化。",
   "items": [
     {
       "title": "Anthropic 与 OpenAI：测试中的 AI 找出部分网络加密的弱点",
@@ -66,6 +66,23 @@
           "url": "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop"
         }
       ]
+    },
+    {
+      "title": "Google DeepMind 公开近 2.8 万篇论文的 Lean 形式化",
+      "what": "Google DeepMind 12 月 5 日在 GitHub 公开 Formal Papers：用 AI 把数学和计算机科学论文里的定义、定理和证明翻译成 Lean 4 代码，由 Lean 内核逐条检查证明。多家媒体统计，共约 2.8 万篇论文，按发表年代分在几十个仓库里，并附一个共享的基础库 PaperLib，采用 Apache-2.0 许可。官方说明里写明：内容全部由 AI 自动生成，预计会有错误；证明能通过检查，但定义和定理的表述仍可能和原文不一致，一些引用的经典定理只作为假设写入，没有证明。",
+      "meaning": "做数学、算法或形式化验证的人，可以直接查到很多论文的可检查版本，省去从零搭背景理论的时间；引用前要自己核对定义和定理表述是否和原文一致。对其他人来说，这说明 AI 写数学证明已经能批量生产，但结果仍需要人工核查。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Formal Papers 官方 GitHub 仓库",
+          "url": "https://github.com/google-deepmind/formal-papers"
+        },
+        {
+          "name": "OfficeChai 报道（篇数统计）",
+          "url": "https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/"
+        }
+      ]
     }
-  ]
+  ],
+  "updated": "23:21"
 }
