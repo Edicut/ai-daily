@@ -5,17 +5,13 @@
   "items": [
     {
       "title": "Grok Build（原 Cursor）云端智能体支持多人一起指挥",
-      "what": "Grok Build 12 月 7 日更新：在 Slack、Microsoft Teams、Linear、GitHub 和 Jira 的频道、讨论串或 PR 里 @Build，就能派云端智能体干活，同事可以在同一个讨论串里补充信息、改方向，不用打断它。智能体以团队服务账号运行，不再加载个人密钥、文件和技能；谁在指挥，就以谁的身份运行、按谁计费，只有同一团队且有仓库权限的人能看到和指挥。官方 Slack 文档写明，应用 12 月 7 日起改名为 Build (fka Cursor)，提及名改为 @Build，不用重新安装或授权。",
-      "meaning": "用 Cursor 的团队今天起要把 @Cursor 改成 @Build。想让多人共用一个智能体的，需要在云端智能体设置里打开 Team Followups，或请团队管理员开。原来放在个人账号下的密钥和技能，要挪到团队或环境级配置，否则多人模式下智能体读不到。",
+      "what": "Cursor 于 12 月 7 日发布多人协作更新：云端智能体现已默认支持团队成员协作。在 Slack、Microsoft Teams、Linear、GitHub 和 Jira 的频道、讨论串、Epic 或 PR 中提及 @Build，同事可以补充上下文或引导正在运行的智能体。共享协作以团队服务账号为运行载体，具体操作按当前引导者的身份、署名和用量执行；个人密钥、文件和技能不会被加载。只有同一团队且有仓库权限的人可以查看或引导智能体。",
+      "meaning": "原来用 Cursor 云端智能体的团队，从今天起可在协作平台里用 @Build 接续任务。先确认 Cloud Agents 设置中的 Team Followups（团队后续跟进）已开启；依赖个人密钥、文件或技能的流程要迁到团队级或环境级配置。",
       "credibility": "官方",
       "sources": [
         {
-          "name": "Grok Build 更新日志",
-          "url": "https://cursor.com/changelog/multiplayer-slack"
-        },
-        {
-          "name": "Grok Build Slack 集成文档",
-          "url": "https://docs.grok.com/build/agents-window/integrations/slack"
+          "name": "Cursor 官方更新日志（12 月 7 日）",
+          "url": "https://cursor.com/changelog"
         }
       ]
     },
@@ -65,5 +61,6 @@
         }
       ]
     }
-  ]
+  ],
+  "updated": "20:35"
 }
