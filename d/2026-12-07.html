@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Grok Build 多人带 AI 干活，Anything 停止建站 · AI 日报</title>
+<meta name="description" content="每天几条 AI 新闻，讲清楚对普通人和企业意味着什么"><meta name="theme-color" content="#07080d"><link rel="stylesheet" href="../style.css"></head>
+<body><main><header class="site"><a class="brand" href="../index.html"><span class="dot"></span>AI 日报</a><span class="tag mono">DAILY · AI SIGNAL</span></header>
+<nav class="days"><a href='../d/2026-12-06.html'>‹ 前一天</a><input type="date" id="pick" value="2026-12-07" min="2026-10-22" max="2026-12-07" aria-label="选择日期"><span class='off'>后一天 ›</span></nav>
+<div class="nodate" id="nodate"></div>
+<script>(function(){var D=["2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-02", "2026-10-26", "2026-10-24", "2026-10-23", "2026-10-22"],up="../",el=document.getElementById("pick");
+el.addEventListener("change",function(){var d=el.value;if(!d)return;
+if(D.indexOf(d)<0){document.getElementById("nodate").textContent=d+" 没有日报";el.value="2026-12-07";return}
+location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div class='kicker mono'>2026.12.07 / MON · 4 SIGNALS</div>
+<h1>Grok Build 多人带 AI 干活，Anything 停止建站</h1>
+<div class='meta'>12 月 7 日 · 周一</div>
+<p class='intro'>今天看四件事：原 Cursor 的云端智能体可以在 Slack、GitHub 等处多人一起指挥，Anything 关停 AI 建应用服务、12 月 11 日起不能再改，OpenRouter 公布 DeepSeek 与 Claude 写代码的真实成本，OpenAI 发论文称推翻光滑四维庞加莱猜想。</p>
+<article class="item"><span class="num mono">01</span><h2>Grok Build（原 Cursor）云端智能体支持多人一起指挥</h2>
+<div class="row"><span class="label mono">What<b>发生了什么</b></span><p>Grok Build 12 月 7 日更新：在 Slack、Microsoft Teams、Linear、GitHub 和 Jira 的频道、讨论串或 PR 里 @Build，就能派云端智能体干活，同事可以在同一个讨论串里补充信息、改方向，不用打断它。智能体以团队服务账号运行，不再加载个人密钥、文件和技能；谁在指挥，就以谁的身份运行、按谁计费，只有同一团队且有仓库权限的人能看到和指挥。官方 Slack 文档写明，应用 12 月 7 日起改名为 Build (fka Cursor)，提及名改为 @Build，不用重新安装或授权。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>用 Cursor 的团队今天起要把 @Cursor 改成 @Build。想让多人共用一个智能体的，需要在云端智能体设置里打开 Team Followups，或请团队管理员开。原来放在个人账号下的密钥和技能，要挪到团队或环境级配置，否则多人模式下智能体读不到。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://cursor.com/changelog/multiplayer-slack' rel='noopener' target='_blank'>Grok Build 更新日志</a> · <a href='https://docs.grok.com/build/agents-window/integrations/slack' rel='noopener' target='_blank'>Grok Build Slack 集成文档</a></span></div></article>
+<article class="item"><span class="num mono">02</span><h2>AI 建应用平台 Anything 关停，12 月 11 日起不能再改应用</h2>
+<div class="row"><span class="label mono">What<b>发生了什么</b></span><p>Anything 周末给用户发邮件，宣布不再做 AI 应用构建器，新用户注册已关闭。官方关停说明给出时间表：12 月 11 日关闭编辑器，已发布的应用仍可访问；2027 年 1 月 4 日关闭托管，应用下线，.created.app 地址可能失效；3 月 4 日删除所有没导出或迁移的项目、数据库、素材和密钥。TechCrunch 报道，这家公司一年前估值达到 1 亿美元，未说明关停原因。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>在 Anything 上做过应用的人，尽快登录 anything.com/migrate：官方推荐一键迁到 Replit，也可以导出整个项目的压缩包，免费和付费账号都能用。通过 Anything 买的域名，要转到别的注册商需在 12 月 28 日前开始，转到 name.com 免费账号需在 12 月 11 日前申请。应用接了 Stripe 收款的，新应用上线后再解绑，别提前操作。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://www.anything.com/docs/closure' rel='noopener' target='_blank'>Anything 官方关停说明</a> · <a href='https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/' rel='noopener' target='_blank'>TechCrunch 报道</a></span></div></article>
+<article class="item"><span class="num mono">03</span><h2>OpenRouter 算账：DeepSeek 和 Claude 写代码各花多少钱</h2>
+<figure class='pic'><img src='../img/2026-12-07/openrouter.jpg' alt='OpenRouter 算账：DeepSeek 和 Claude 写代码各花多少钱' loading='lazy'><figcaption>图：OpenRouter 官方博客图表</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>OpenRouter 12 月 7 日发布对比：按它平台上 30 天内（截至 11 月 1 日）的 Claude Code 真实会话，10 到 49 轮的一次会话，中位成本 DeepSeek V4.1 Flash 1017 约 0.027 美元，Claude Haiku 5.5 约 0.043 美元，Sonnet 5.5 约 0.53 美元，Opus 5.5 约 1.33 美元。另做了一项多币种记账代码任务，五个模型各跑两次，都通过了全部 10 个隐藏测试。按 Artificial Analysis 智能指数，三款 Claude 5.5 都高于两款 DeepSeek。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>团队用 AI 写代码，可以按任务难度分档：说明清楚的常规活交给便宜模型，需求模糊、推理难的再用 Sonnet 或 Opus。OpenRouter 自己也提醒，一项任务通过说明不了整体质量，数据只覆盖它平台上的流量；它的 Claude Code 接入只正式支持 Anthropic 模型，换别家模型可能不稳定，上线前用自己的任务测一轮。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://openrouter.ai/blog/insights/deepseek-vs-claude/' rel='noopener' target='_blank'>OpenRouter 官方博客</a></span></div></article>
+<article class="item"><span class="num mono">04</span><h2>OpenAI 发论文称推翻光滑四维庞加莱猜想，还在等数学界核查</h2>
+<div class="row"><span class="label mono">What<b>发生了什么</b></span><p>OpenAI 在 GitHub 数学仓库公开一篇标注 12 月 4 日的预印本《用 Khovanov 同调探测的奇异四维球面》，称构造出一批光滑同伦四维球面，推翻光滑四维庞加莱猜想。论文署名为 OpenAI，说明里没写由哪个模型完成，也没有提到外部评审。The Decoder 12 月 6 日报道，这是 OpenAI 模型的成果，独立评审仍在进行。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>如果结论经得起核查，这会是 AI 在纯数学上的又一个重要成果。普通读者可以先把它当作「待确认」：数学结论要等同行逐步检查，眼下不必转述成「已经证明」。做数学研究的人可以直接到仓库读原文和 LaTeX 源码。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026' rel='noopener' target='_blank'>OpenAI 数学预印本仓库</a> · <a href='https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/' rel='noopener' target='_blank'>The Decoder 报道</a></span></div></article>
+<footer>每天几条 AI 新闻，讲清楚对普通人和企业意味着什么。每条都附来源；「传闻」表示还没有官方确认。内容由 AI 辅助整理，人工把关。</footer></main></body></html>
