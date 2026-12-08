@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "title": "Copilot 自动选模型，PLaMo 开放翻译接口",
-  "intro": "今天看七条更新。晚间新增：一款帮研究者筛论文的开源工作台，以及两款视频模型的盲测分数和每分钟价格对比。",
+  "intro": "今天看八条更新。晚间新增：一款帮研究者筛论文的开源工作台、两款视频模型的盲测分数和每分钟价格对比，以及阿里一次能生成 45 秒的视频模型。",
   "items": [
     {
       "title": "Copilot Fusion 正式上线，写代码时可以选三档投入程度",
@@ -116,7 +116,23 @@
       ],
       "image": "img/2026-12-08/prices.jpg",
       "image_credit": "Artificial Analysis 原帖：横轴是每分钟价格，纵轴是盲测偏好分"
+    },
+    {
+      "title": "阿里 HappyWan 视频模型开放接口，一次最长生成 45 秒",
+      "what": "阿里云百炼 12 月 8 日更新了 HappyWan 的接口文档和价格。它能文字生视频、图片生视频、参考素材生视频，也能改视频、续写视频；单次 2 到 45 秒，最高 1080P，默认带声音，最多可放 50 张参考图、10 段参考视频和 10 段参考音频。国际站 1080P 每秒 0.20 美元，有没有声音同价，不送免费额度。",
+      "meaning": "以前拼一条半分钟的广告片要分段生成再剪，现在可以一次出完整片段，用参考图把人物和商品固定住。按国际站价格，45 秒 1080P 约 9 美元，生成失败重来也要算进成本。目前只开放付费接口，没有公开模型权重。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "阿里云百炼 HappyWan 接口文档",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference"
+        },
+        {
+          "name": "阿里云百炼模型价格",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+        }
+      ]
     }
   ],
-  "updated": "18:35"
+  "updated": "20:34"
 }
