@@ -7,10 +7,10 @@
 <script>(function(){var D=["2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-02", "2026-10-26", "2026-10-24", "2026-10-23", "2026-10-22"],up="../",el=document.getElementById("pick");
 el.addEventListener("change",function(){var d=el.value;if(!d)return;
 if(D.indexOf(d)<0){document.getElementById("nodate").textContent=d+" 没有日报";el.value="2026-12-08";return}
-location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div class='kicker mono'>2026.12.08 / TUE · 5 SIGNALS</div>
+location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div class='kicker mono'>2026.12.08 / TUE · 7 SIGNALS</div>
 <h1>Copilot 自动选模型，PLaMo 开放翻译接口</h1>
-<div class='meta'>12 月 8 日 · 周二 · 12:38 更新</div>
-<p class='intro'>今天看五条更新，涉及写代码、翻译、做研究、录音转写和长文档处理。</p>
+<div class='meta'>12 月 8 日 · 周二 · 18:35 更新</div>
+<p class='intro'>今天看七条更新。晚间新增：一款帮研究者筛论文的开源工作台，以及两款视频模型的盲测分数和每分钟价格对比。</p>
 <article class="item"><span class="num mono">01</span><h2>Copilot Fusion 正式上线，写代码时可以选三档投入程度</h2>
 <figure class='pic'><img src='../img/2026-12-08/fusion.jpeg' alt='Copilot Fusion 正式上线，写代码时可以选三档投入程度' loading='lazy'><figcaption>图：GitHub 官方博客配图（Copilot CLI 模型选择界面）</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>GitHub 12 月 7 日宣布，所有 Copilot 套餐均已开放 Fusion。用户选 Standard、High 或 Max，系统再按每轮任务决定用哪个模型、是否让另一个模型接手或检查结果。</p></div>
 <div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>改一行按钮文案和排查跨文件故障可以选不同档位。比较效果时，把通过测试前花的时间和费用一起记下来。</p></div>
@@ -31,4 +31,12 @@ location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div cla
 <figure class='pic'><img src='../img/2026-12-08/ling.jpg' alt='蚂蚁开源 Ling-3.2-flash，可读图片和视频' loading='lazy'><figcaption>图：Ling-3.2-flash 模型卡语言能力对比表（官方自测）</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>蚂蚁百灵团队发布 Ling-3.2-flash，采用 MIT 许可。它可以接收文字、图片和视频，支持最长 100 万 token 的上下文。官方对比表中，DeepSWE 得分从上一版的 59.7 升至 72.1，部分编程测试得分则有所下降。</p></div>
 <div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>100 万 token 不能直接换算成 100 万汉字。处理长报告时，可以让它标出图表和原文位置，再抽查数字。官方推荐的长上下文部署方案需要多张高显存显卡。</p></div>
 <div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://huggingface.co/inclusionAI/Ling-3.2-flash' rel='noopener' target='_blank'>Hugging Face 模型卡</a> · <a href='https://x.com/AntLingAGI/status/2129983905034100982' rel='noopener' target='_blank'>蚂蚁百灵官方 X 账号发布帖</a></span></div></article>
+<article class="item"><span class="num mono">06</span><h2>ArxivDigest-Pro 开源：手机上挑论文，回电脑接着读</h2>
+<figure class='pic'><img src='../img/2026-12-08/desktop.jpg' alt='ArxivDigest-Pro 开源：手机上挑论文，回电脑接着读' loading='lazy'><figcaption>图：ArxivDigest-Pro 项目 README：电脑版工作台</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>12 月 8 日下午公开的 ArxivDigest-Pro 可以按研究方向汇集 arXiv 和 Hugging Face 的论文。手机上右滑，可把一篇论文放进 24 小时待精读清单；连接同一工作台后，电脑上也能看到收藏和笔记。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>准备组会时，可以先用手机挑三篇，再回电脑打开原文核对方法和实验。工具给的相关性分数适合安排阅读顺序，不是论文质量的结论。它需要自行部署。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://github.com/xiaoxiaoLee424/ArxivDigest-Pro' rel='noopener' target='_blank'>项目仓库与使用说明</a></span></div></article>
+<article class="item"><span class="num mono">07</span><h2>图生有声视频：HiDream 和可灵每分钟差多少钱？</h2>
+<figure class='pic'><img src='../img/2026-12-08/prices.jpg' alt='图生有声视频：HiDream 和可灵每分钟差多少钱？' loading='lazy'><figcaption>图：Artificial Analysis 原帖：横轴是每分钟价格，纵轴是盲测偏好分</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>Artificial Analysis 12 月 8 日下午解读了图生有声视频盲测。按其列出的 1080p 价格，HiDream-O1-Video-1.1 每分钟 6 美元，可灵 4.0 为 12.60 美元。两者的观众偏好分分别是 1129 和 1140，不确定区间有重叠。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>做一分钟样片，两款模型各生成一次，标价差 6.60 美元。但交付一条能用的视频，可能要重做几遍。拿同一张素材试拍，把重做次数也算进去，比只看名次更有用。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://x.com/ArtificialAnlys/status/2130195012789125544' rel='noopener' target='_blank'>Artificial Analysis 原帖</a> · <a href='https://artificialanalysis.ai/video/leaderboard/image-to-video' rel='noopener' target='_blank'>评测方图生视频盲测榜</a></span></div></article>
 <footer>每天几条 AI 新闻，讲清楚对普通人和企业意味着什么。每条都附来源；「传闻」表示还没有官方确认。内容由 AI 辅助整理，人工把关。</footer></main></body></html>

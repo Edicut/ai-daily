@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "title": "Copilot 自动选模型，PLaMo 开放翻译接口",
-  "intro": "今天看五条更新，涉及写代码、翻译、做研究、录音转写和长文档处理。",
+  "intro": "今天看七条更新。晚间新增：一款帮研究者筛论文的开源工作台，以及两款视频模型的盲测分数和每分钟价格对比。",
   "items": [
     {
       "title": "Copilot Fusion 正式上线，写代码时可以选三档投入程度",
@@ -84,7 +84,39 @@
       ],
       "image": "img/2026-12-08/ling.jpg",
       "image_credit": "Ling-3.2-flash 模型卡语言能力对比表（官方自测）"
+    },
+    {
+      "title": "ArxivDigest-Pro 开源：手机上挑论文，回电脑接着读",
+      "what": "12 月 8 日下午公开的 ArxivDigest-Pro 可以按研究方向汇集 arXiv 和 Hugging Face 的论文。手机上右滑，可把一篇论文放进 24 小时待精读清单；连接同一工作台后，电脑上也能看到收藏和笔记。",
+      "meaning": "准备组会时，可以先用手机挑三篇，再回电脑打开原文核对方法和实验。工具给的相关性分数适合安排阅读顺序，不是论文质量的结论。它需要自行部署。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "项目仓库与使用说明",
+          "url": "https://github.com/xiaoxiaoLee424/ArxivDigest-Pro"
+        }
+      ],
+      "image": "img/2026-12-08/desktop.jpg",
+      "image_credit": "ArxivDigest-Pro 项目 README：电脑版工作台"
+    },
+    {
+      "title": "图生有声视频：HiDream 和可灵每分钟差多少钱？",
+      "what": "Artificial Analysis 12 月 8 日下午解读了图生有声视频盲测。按其列出的 1080p 价格，HiDream-O1-Video-1.1 每分钟 6 美元，可灵 4.0 为 12.60 美元。两者的观众偏好分分别是 1129 和 1140，不确定区间有重叠。",
+      "meaning": "做一分钟样片，两款模型各生成一次，标价差 6.60 美元。但交付一条能用的视频，可能要重做几遍。拿同一张素材试拍，把重做次数也算进去，比只看名次更有用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Artificial Analysis 原帖",
+          "url": "https://x.com/ArtificialAnlys/status/2130195012789125544"
+        },
+        {
+          "name": "评测方图生视频盲测榜",
+          "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+        }
+      ],
+      "image": "img/2026-12-08/prices.jpg",
+      "image_credit": "Artificial Analysis 原帖：横轴是每分钟价格，纵轴是盲测偏好分"
     }
   ],
-  "updated": "12:38"
+  "updated": "18:35"
 }
