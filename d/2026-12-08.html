@@ -9,7 +9,7 @@ el.addEventListener("change",function(){var d=el.value;if(!d)return;
 if(D.indexOf(d)<0){document.getElementById("nodate").textContent=d+" 没有日报";el.value="2026-12-08";return}
 location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div class='kicker mono'>2026.12.08 / TUE · 8 SIGNALS</div>
 <h1>Copilot 自动选模型，PLaMo 开放翻译接口</h1>
-<div class='meta'>12 月 8 日 · 周二 · 20:34 更新</div>
+<div class='meta'>12 月 8 日 · 周二 · 20:40 更新</div>
 <p class='intro'>今天看八条更新。晚间新增：一款帮研究者筛论文的开源工作台、两款视频模型的盲测分数和每分钟价格对比，以及阿里一次能生成 45 秒的视频模型。</p>
 <article class="item"><span class="num mono">01</span><h2>Copilot Fusion 正式上线，写代码时可以选三档投入程度</h2>
 <figure class='pic'><img src='../img/2026-12-08/fusion.jpeg' alt='Copilot Fusion 正式上线，写代码时可以选三档投入程度' loading='lazy'><figcaption>图：GitHub 官方博客配图（Copilot CLI 模型选择界面）</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>GitHub 12 月 7 日宣布，所有 Copilot 套餐均已开放 Fusion。用户选 Standard、High 或 Max，系统再按每轮任务决定用哪个模型、是否让另一个模型接手或检查结果。</p></div>
@@ -39,8 +39,8 @@ location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div cla
 <figure class='pic'><img src='../img/2026-12-08/prices.jpg' alt='图生有声视频：HiDream 和可灵每分钟差多少钱？' loading='lazy'><figcaption>图：Artificial Analysis 原帖：横轴是每分钟价格，纵轴是盲测偏好分</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>Artificial Analysis 12 月 8 日下午解读了图生有声视频盲测。按其列出的 1080p 价格，HiDream-O1-Video-1.1 每分钟 6 美元，可灵 4.0 为 12.60 美元。两者的观众偏好分分别是 1129 和 1140，不确定区间有重叠。</p></div>
 <div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>做一分钟样片，两款模型各生成一次，标价差 6.60 美元。但交付一条能用的视频，可能要重做几遍。拿同一张素材试拍，把重做次数也算进去，比只看名次更有用。</p></div>
 <div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://x.com/ArtificialAnlys/status/2130195012789125544' rel='noopener' target='_blank'>Artificial Analysis 原帖</a> · <a href='https://artificialanalysis.ai/video/leaderboard/image-to-video' rel='noopener' target='_blank'>评测方图生视频盲测榜</a></span></div></article>
-<article class="item"><span class="num mono">08</span><h2>阿里 HappyWan 视频模型开放接口，一次最长生成 45 秒</h2>
-<div class="row"><span class="label mono">What<b>发生了什么</b></span><p>阿里云百炼 12 月 8 日更新了 HappyWan 的接口文档和价格。它能文字生视频、图片生视频、参考素材生视频，也能改视频、续写视频；单次 2 到 45 秒，最高 1080P，默认带声音，最多可放 50 张参考图、10 段参考视频和 10 段参考音频。国际站 1080P 每秒 0.20 美元，有没有声音同价，不送免费额度。</p></div>
-<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>以前拼一条半分钟的广告片要分段生成再剪，现在可以一次出完整片段，用参考图把人物和商品固定住。按国际站价格，45 秒 1080P 约 9 美元，生成失败重来也要算进成本。目前只开放付费接口，没有公开模型权重。</p></div>
+<article class="item"><span class="num mono">08</span><h2>HappyWan 一次能生成 45 秒视频，带参考视频怎么算钱？</h2>
+<div class="row"><span class="label mono">What<b>发生了什么</b></span><p>阿里云百炼 12 月 8 日更新了 HappyWan 接口文档。它能根据文字、图片或参考素材生成 2 至 45 秒的视频，也支持编辑和续写。一次最多可以提供 50 张图片、10 段视频和 10 段音频。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>按阿里云新加坡地域的 happywan 标准版价格，输出 1080P 时，输入和输出视频各按每秒 0.20 美元计费。只用文字生成 45 秒视频，费用是 9 美元。加上 10 秒参考视频，同样输出 45 秒，费用是 11 美元。请求失败不收费，成功生成后不满意再做一版则另计。</p></div>
 <div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference' rel='noopener' target='_blank'>阿里云百炼 HappyWan 接口文档</a> · <a href='https://www.alibabacloud.com/help/en/model-studio/model-pricing' rel='noopener' target='_blank'>阿里云百炼模型价格</a></span></div></article>
 <footer>每天几条 AI 新闻，讲清楚对普通人和企业意味着什么。每条都附来源；「传闻」表示还没有官方确认。内容由 AI 辅助整理，人工把关。</footer></main></body></html>
