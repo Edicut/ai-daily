@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "title": "Gemini 可以局部改图，录音可以直接导出字幕",
-  "intro": "今天看七条更新。午间四条：图像编辑、录音转字幕、山地风速预报和服务器调优；12:37 补充三条：Slack 里的 Claude、智能体的独立凭证、给 ChatGPT dot 发邮件。",
+  "intro": "今天看九条更新。午间四条：图像编辑、录音转字幕、山地风速预报和服务器调优；12:37 补充三条：Slack 里的 Claude、智能体的独立凭证、给 ChatGPT dot 发邮件；20:45 再补两条：智能体框架的多余设计、.NET 严重漏洞。",
   "items": [
     {
       "title": "Gemini 改图可以只选一个对象",
@@ -102,7 +102,41 @@
           "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
         }
       ]
+    },
+    {
+      "title": "Anthropic 列出智能体框架的常见多余设计，附自查工具",
+      "what": "Anthropic 12 月 8 日在开发者博客发文，列出给 Claude 搭智能体框架时常见的多余设计。在作者自建的客服工单测试里，提示词里加一句“再检查一遍”，每张工单成本多约 23%，准确率没有提高；每次调用工具前都让另一个模型审一遍，成本多约 89%；强制把查询交给子智能体，成本多约 55%；用 IMPORTANT、MUST 这类加重语气的词，成本多约 11%。Token 预算给得太小也会拖后腿：预算 6000 时，晚班工单只解决了 41%，预算 40000 时全部解决。文章同时介绍 claude-api 技能里的 prompt-audit 和 harness-audit 两个自查命令。在测试框架里放进八种多余设计再跑自查，每张工单成本从 2.23 美分降到 1.72 美分，准确率从 99.1% 升到 99.9%。作者说明这些数字只作示意。",
+      "meaning": "自己搭智能体的团队，可以把为旧模型写的提示词和流程拿出来逐条检查，“再检查一遍”、强制分派、加重语气这类写法先删掉，用自己的评测确认效果不变，再看成本降了多少。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 开发者博客《Unhobbling agent harnesses》（12 月 8 日）",
+          "url": "https://claude.dev/blog/unhobbling-agent-harnesses/"
+        },
+        {
+          "name": "claude-api 技能（GitHub，含 prompt-audit、harness-audit）",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api"
+        }
+      ],
+      "image": "img/2026-12-09/harness.jpg",
+      "image_credit": "Claude 开发者博客，自查前后每张工单成本与准确率对比"
+    },
+    {
+      "title": ".NET Framework 出现 9.8 分严重漏洞，用 AI 找到",
+      "what": "微软 12 月 8 日发布安全更新，修复 .NET Framework 远程代码执行漏洞 CVE-2026-142748，评级“严重”，CVSS 9.8 分。微软说明，攻击者不用登录，向允许运行时编译的 ASP.NET 应用发一个特制请求，就可能以该应用的权限执行代码；发布时没有公开细节，也未发现被利用，但标注“更可能被利用”。OpenAI 同日发文说，这个漏洞由安全公司 Searchlight Cyber 的研究员用 Codex 和 OpenAI 的 Daybreak 模型发现，OpenAI 协助判断影响范围，在测试的 Exchange 服务器上无需登录即可执行代码，SharePoint 则需要有编辑站点内容权限的账号，随后双方一起报告给微软。",
+      "meaning": "用 Windows 服务器跑 ASP.NET、Exchange 或 SharePoint 的单位，应尽快装上微软 12 月安全更新，先处理对外开放的服务器。漏洞发现越来越多借助 AI，补丁发布到被利用的时间可能更短，打补丁不宜拖。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "微软安全更新指南 CVE-2026-142748（12 月 8 日）",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        },
+        {
+          "name": "OpenAI《Scaling a coordinated response to critical vulnerabilities》（12 月 8 日）",
+          "url": "https://openai.com/index/vulnerability-response-with-ai/"
+        }
+      ]
     }
   ],
-  "updated": "12:37"
+  "updated": "20:45"
 }
