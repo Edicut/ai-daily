@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-09",
+  "title": "Gemini 可以局部改图，录音可以直接导出字幕",
+  "intro": "今天看图像编辑、录音转字幕、山地风速预报和服务器调优。",
+  "items": [
+    {
+      "title": "Gemini 改图可以只选一个对象",
+      "what": "Google 12 月 8 日发布 Nano Banana 3，并开始在 Gemini 中推出新版图像编辑体验。用户可以选中画面里的对象单独修改，也可以用参考图建立自定义风格，留给下一个项目复用。Google 表示，年满 18 岁的 Gemini 用户可用，额度随订阅方案而异。",
+      "meaning": "做一组活动海报时，可以先保存配色与字体，再只换下一场活动的商品。检查成图时，把未选中的文字和背景也对照一遍。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google 官方演示",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+        }
+      ],
+      "image": "img/2026-12-09/banana.jpg",
+      "image_credit": "Google 官方演示，Gemini 图像模板库"
+    },
+    {
+      "title": "本地转录工具把麦克风录音变成字幕文件",
+      "what": "Simon Willison 在当地 12 月 7 日介绍了基于 Cohere Transcribe 2 的网页工具。部署后可以拖入音视频文件、录一段话，或边说边看文字。工具支持下载带时间轴的 SRT 字幕，也能切换完整模型和 Nano 版比较结果。",
+      "meaning": "剪口播可以先用同一段录音比较两个模型对人名的识别，再把字幕导入剪辑软件校对。边说边显示是这个工具实现的功能。",
+      "credibility": "作者实测",
+      "sources": [
+        {
+          "name": "Simon Willison",
+          "url": "https://github.com/simonw/cohere-transcribe-ui"
+        }
+      ],
+      "image": "img/2026-12-09/transcribe.webp",
+      "image_credit": "Simon Willison，项目 README 实际转录界面"
+    },
+    {
+      "title": "同一块天气预报网格里，山坡和谷底的风有多大？",
+      "what": "Ai2 于 12 月 7 日介绍开放模型 Vernier。它利用地形、卫星资料和气象站观测，将 NOAA 未来两天的预报从 3 公里网格细化到 100 米，估算近地风、气温和露点。覆盖范围为美国本土及邻近的加拿大、墨西哥部分地区。",
+      "meaning": "论文原图把几种模型对同一片地形的估计并排展示。网格更细能呈现山脊与谷底的差异，具体地点的误差仍需要气象站观测来检验。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Ai2 研究团队",
+          "url": "https://allenai.org/blog/weather-downscaling"
+        },
+        {
+          "name": "论文图 1 与实验说明",
+          "url": "https://arxiv.org/html/2611.39922v1"
+        }
+      ],
+      "image": "img/2026-12-09/vernier.png",
+      "image_credit": "Ai2 研究团队，论文图 1，同一区域的近地风速估计"
+    },
+    {
+      "title": "Meta 让 AI 帮工程师寻找闲置算力",
+      "what": "Meta 工程团队 12 月 7 日介绍了 ASEA。这个内部工具协助分析广告推荐模型的服务器负载，提出配置调整，再交给工程师审核并小范围上线验证。团队称，前四个月它帮助完成了该服务约三分之二的容量效率目标。",
+      "meaning": "这个比例衡量的是内部目标完成度。对自己运行业务的团队，更值得借鉴的是先压测、再改配置，并观察小范围部署后的延迟。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Meta 工程团队",
+          "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/"
+        }
+      ],
+      "image": "img/2026-12-09/asea.png",
+      "image_credit": "Meta 工程团队，图 2，调整方案的审核与验证流程"
+    }
+  ],
+  "updated": "12:34"
+}
