@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "title": "Gemini 可以局部改图，录音可以直接导出字幕",
-  "intro": "今天看图像编辑、录音转字幕、山地风速预报和服务器调优。",
+  "intro": "今天看七条更新。午间四条：图像编辑、录音转字幕、山地风速预报和服务器调优；12:37 补充三条：Slack 里的 Claude、智能体的独立凭证、给 ChatGPT dot 发邮件。",
   "items": [
     {
       "title": "Gemini 改图可以只选一个对象",
@@ -62,7 +62,47 @@
       ],
       "image": "img/2026-12-09/asea.png",
       "image_credit": "Meta 工程团队，图 2，调整方案的审核与验证流程"
+    },
+    {
+      "title": "Claude Tag 在 Slack 正式可用，频道里 @Claude 派活",
+      "what": "Anthropic 12 月 8 日宣布 Claude Tag 结束测试，Team 和 Enterprise 套餐可用。团队在 Slack 讨论串里 @Claude，或把它拉进频道，它就能参与讨论、接手任务。这次新增个人连接器、群聊私信和 Slack Connect 频道。频道和群聊里的用量按实际消耗计费，管理员可以给全组织和单个频道设花费上限。开启零数据保留或 HIPAA 配置的组织暂不能用。",
+      "meaning": "团队可以先挑一个反馈频道试用，比如让它每周汇总客户问题。上线前先给频道设花费上限，再确认它能读哪些频道。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 官方博客（12 月 8 日）",
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+        }
+      ],
+      "image": "img/2026-12-09/claudetag.jpg",
+      "image_credit": "Claude 官方博客，Slack 讨论串中 @Claude 汇总一周反馈"
+    },
+    {
+      "title": "智能体登录别的系统，不再共用一把密钥",
+      "what": "Anthropic 12 月 8 日介绍 Workload Authorization Grant（简称 WAG），这是一个基于 OAuth 的开放标准，已作为 IETF 草案提交，Okta、OpenAI 等公司的工程师参与起草。每个智能体从所在平台领取自己的短期凭证，换取限定范围的访问权限。Datadog 和 PostHog 的 MCP 服务器已支持。Claude Tag 中公开测试，Claude Managed Agents 中需申请内测。",
+      "meaning": "公司给智能体接内部系统时，可以按智能体单独发权限、单独查记录，不再把一个通用 API 密钥写进配置。图中虚线那一步只需配置一次。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 官方博客（12 月 8 日）",
+          "url": "https://claude.com/resources/articles/workload-authorization-grant"
+        }
+      ],
+      "image": "img/2026-12-09/wag.jpg",
+      "image_credit": "Claude 官方博客，WAG 的凭证流转图"
+    },
+    {
+      "title": "ChatGPT 的 dot 有了自己的邮箱",
+      "what": "OpenAI 12 月 8 日在 ChatGPT 更新日志中宣布，可以给自己的 dot 开一个专属邮箱，从收件箱给它发任务，它也能回邮件、发进展，用户不必把自己的邮箱连进 ChatGPT。功能正面向全球 Pro 和 Business 套餐推出；Enterprise 在预览期默认关闭，需管理员在工作区设置中开启。",
+      "meaning": "可以把报价单、会议安排这类邮件直接转给它处理。开通前先想好哪些邮件可以转给它，它从自己地址发出的回复也要定期查看。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "ChatGPT 更新日志（12 月 8 日）",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ]
     }
   ],
-  "updated": "12:34"
+  "updated": "12:37"
 }
