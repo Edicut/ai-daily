@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "title": "Claude 等工具时不再干等，Ultra 会员可在第三方编程工具里用 Gemini 4",
-  "intro": "今天看六条更新：Claude 接口的异步工具、Google AI Ultra 的第三方编程工具试点、Claude 团队作品库、Midjourney V9、实时伴奏模型和论文检索模型。",
+  "intro": "今天看八条更新：Claude 接口的异步工具、Google AI Ultra 的第三方编程工具试点、Claude 团队作品库、Midjourney V9、实时伴奏模型、论文检索模型，晚间新增通义 Qwen-SVG 和微信全模态检索模型。",
   "items": [
     {
       "title": "Claude 调用慢工具时可以先去做别的事",
@@ -98,6 +98,47 @@
           "url": "https://huggingface.co/collections/allenai/specter3"
         }
       ]
+    },
+    {
+      "title": "阿里通义发布 Qwen-SVG，用一份代码同时写出画面、字幕和声音",
+      "what": "通义千问团队 12 月 10 日发布 Qwen-SVG 研究成果，并在 GitHub 公开技术报告。它不直接画像素、出波形，而是把内容写成 SVG 代码：形状和光影用路径与渐变画，动作用关键帧控制，文字用文本或字形路径写，声音则记成一组余弦系数，再由 JavaScript 解码成能播放的音频。官方示例里，一段带角色动作、字幕和配音的小场景，全部写在同一份 SVG 文件里，用浏览器就能打开。目前公开的是博客、技术报告和示例文件，没有放出模型权重或接口。",
+      "meaning": "生成结果是代码，就能直接改某一片花瓣的颜色、某个动作的时间，不用整张重画，做图标、动画和网页素材的人值得留意。现在还只是研究展示，官方也说 SVG 表达不了真实世界的全部细节，暂时没法拿来用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Qwen 官方博客",
+          "url": "https://qwen.ai/blog?id=qwen-svg"
+        },
+        {
+          "name": "GitHub 技术报告",
+          "url": "https://github.com/QwenLM/Qwen-SVG"
+        }
+      ],
+      "image": "img/2026-12-10/qwensvg.jpg",
+      "image_credit": "Qwen 官方博客，左为原照片，中为 Qwen-SVG 用代码画出的版本，右为对应的 SVG 代码"
+    },
+    {
+      "title": "腾讯微信开源全模态检索模型，文字、图片、音视频放进同一个库里搜",
+      "what": "腾讯微信视觉团队 12 月 8 日开源 WeMM-Embedding-Omni，有 0.9B、3B、5B、9B 和 35B-A3B 五个尺寸，权重和代码采用 Apache 2.0 协议，放在 Hugging Face 和 GitHub。一个模型就能把文字、图片、文档截图、音频和带声音的视频转成同一种向量，用来做“以文搜视频”“以图搜文档”这类检索。12 月 9 日公开的技术报告称，35B-A3B 版在 MMEB-v3 上拿到 65.4 分；官方图表中，9B 版在音频检索（67.0 对 51.9）、带声音的视频检索（70.4 对 50.0）和多语种文本检索（75.8 对 70.0）上都高于 Gemini Embedding 2。",
+      "meaning": "做企业知识库、素材库搜索的团队，以前要为文字、图片、音视频各配一个模型，现在可以试试一个模型统一处理，还能自己部署。0.9B 小版本对显卡要求低，适合先拿自家数据测效果；分数是团队自测，上线前要用自己的数据复核。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "GitHub 项目",
+          "url": "https://github.com/Tencent/WeMM-Embedding"
+        },
+        {
+          "name": "技术报告",
+          "url": "https://arxiv.org/abs/2612.15097"
+        },
+        {
+          "name": "Hugging Face 模型页",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B"
+        }
+      ],
+      "image": "img/2026-12-10/wemm.jpg",
+      "image_credit": "腾讯 WeMM-Embedding 项目页，左为各尺寸 MMEB-v3 得分，右为与其他检索模型的对比"
     }
-  ]
+  ],
+  "updated": "20:50"
 }

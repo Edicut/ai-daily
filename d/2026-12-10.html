@@ -7,10 +7,10 @@
 <script>(function(){var D=["2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-02", "2026-10-26", "2026-10-24", "2026-10-23", "2026-10-22"],up="../",el=document.getElementById("pick");
 el.addEventListener("change",function(){var d=el.value;if(!d)return;
 if(D.indexOf(d)<0){document.getElementById("nodate").textContent=d+" 没有日报";el.value="2026-12-10";return}
-location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div class='kicker mono'>2026.12.10 / THU · 6 SIGNALS</div>
+location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div class='kicker mono'>2026.12.10 / THU · 8 SIGNALS</div>
 <h1>Claude 等工具时不再干等，Ultra 会员可在第三方编程工具里用 Gemini 4</h1>
-<div class='meta'>12 月 10 日 · 周四</div>
-<p class='intro'>今天看六条更新：Claude 接口的异步工具、Google AI Ultra 的第三方编程工具试点、Claude 团队作品库、Midjourney V9、实时伴奏模型和论文检索模型。</p>
+<div class='meta'>12 月 10 日 · 周四 · 20:50 更新</div>
+<p class='intro'>今天看八条更新：Claude 接口的异步工具、Google AI Ultra 的第三方编程工具试点、Claude 团队作品库、Midjourney V9、实时伴奏模型、论文检索模型，晚间新增通义 Qwen-SVG 和微信全模态检索模型。</p>
 <article class="item"><span class="num mono">01</span><h2>Claude 调用慢工具时可以先去做别的事</h2>
 <figure class='pic'><img src='../img/2026-12-10/async.jpg' alt='Claude 调用慢工具时可以先去做别的事' loading='lazy'><figcaption>图：Claude 更新日志，工具先返回 running 状态后 Claude 继续下一步</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>Anthropic 12 月 9 日宣布异步工具在 Messages API 正式可用。开发者的程序收到一个要跑好几分钟的工具调用，比如跑测试、导数据，可以先回一句“已开始”，Claude 接着调用别的工具或回复用户，结果出来后再补交。Claude Managed Agents 里同一功能为公开测试版。同日，Managed Agents 的自定义工具也能设置自动审核，或者每次都要人工批准。支持 Claude Opus 4.8 及更新的模型，批量请求暂不支持。</p></div>
 <div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>做智能体的团队，可以把测试、构建这类慢任务改成异步，减少用户干等的时间。要先确认自己的程序能把迟到的结果对回原来的调用，并留意 HIPAA 场景不能用。</p></div>
@@ -35,4 +35,12 @@ location.href=d===D[0]?up+"index.html":up+"d/"+d+".html"})})();</script><div cla
 <div class="row"><span class="label mono">What<b>发生了什么</b></span><p>Ai2 12 月 8 日发布 SPECTER3，四个用于论文和专利检索的向量模型，参数从约 2.7 亿到 40 亿，同时公开评测集 SPECTER-Bench。新模型一次能读 3.2 万个 token，上一代 SPECTER2 只有 512。Ai2 公布的整库检索 Recall@100：SPECTER3-base 为 82.4%，SPECTER2 为 67.1%；最大的 SPECTER3-large 为 83.8%。</p></div>
 <div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>做文献检索、专利查新或科研问答的团队，可以用自己的查询样本把它和现在用的向量模型对比一次。小模型省内存，Ai2 也测了把向量截短、压成 1 比特后的效果，库很大时可以先看这部分。</p></div>
 <div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://allenai.org/blog/specter3' rel='noopener' target='_blank'>Ai2 官方博客</a> · <a href='https://huggingface.co/collections/allenai/specter3' rel='noopener' target='_blank'>Hugging Face 模型合集</a></span></div></article>
+<article class="item"><span class="num mono">07</span><h2>阿里通义发布 Qwen-SVG，用一份代码同时写出画面、字幕和声音</h2>
+<figure class='pic'><img src='../img/2026-12-10/qwensvg.jpg' alt='阿里通义发布 Qwen-SVG，用一份代码同时写出画面、字幕和声音' loading='lazy'><figcaption>图：Qwen 官方博客，左为原照片，中为 Qwen-SVG 用代码画出的版本，右为对应的 SVG 代码</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>通义千问团队 12 月 10 日发布 Qwen-SVG 研究成果，并在 GitHub 公开技术报告。它不直接画像素、出波形，而是把内容写成 SVG 代码：形状和光影用路径与渐变画，动作用关键帧控制，文字用文本或字形路径写，声音则记成一组余弦系数，再由 JavaScript 解码成能播放的音频。官方示例里，一段带角色动作、字幕和配音的小场景，全部写在同一份 SVG 文件里，用浏览器就能打开。目前公开的是博客、技术报告和示例文件，没有放出模型权重或接口。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>生成结果是代码，就能直接改某一片花瓣的颜色、某个动作的时间，不用整张重画，做图标、动画和网页素材的人值得留意。现在还只是研究展示，官方也说 SVG 表达不了真实世界的全部细节，暂时没法拿来用。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://qwen.ai/blog?id=qwen-svg' rel='noopener' target='_blank'>Qwen 官方博客</a> · <a href='https://github.com/QwenLM/Qwen-SVG' rel='noopener' target='_blank'>GitHub 技术报告</a></span></div></article>
+<article class="item"><span class="num mono">08</span><h2>腾讯微信开源全模态检索模型，文字、图片、音视频放进同一个库里搜</h2>
+<figure class='pic'><img src='../img/2026-12-10/wemm.jpg' alt='腾讯微信开源全模态检索模型，文字、图片、音视频放进同一个库里搜' loading='lazy'><figcaption>图：腾讯 WeMM-Embedding 项目页，左为各尺寸 MMEB-v3 得分，右为与其他检索模型的对比</figcaption></figure><div class="row"><span class="label mono">What<b>发生了什么</b></span><p>腾讯微信视觉团队 12 月 8 日开源 WeMM-Embedding-Omni，有 0.9B、3B、5B、9B 和 35B-A3B 五个尺寸，权重和代码采用 Apache 2.0 协议，放在 Hugging Face 和 GitHub。一个模型就能把文字、图片、文档截图、音频和带声音的视频转成同一种向量，用来做“以文搜视频”“以图搜文档”这类检索。12 月 9 日公开的技术报告称，35B-A3B 版在 MMEB-v3 上拿到 65.4 分；官方图表中，9B 版在音频检索（67.0 对 51.9）、带声音的视频检索（70.4 对 50.0）和多语种文本检索（75.8 对 70.0）上都高于 Gemini Embedding 2。</p></div>
+<div class="row"><span class="label mono">So what<b>意味着什么</b></span><p>做企业知识库、素材库搜索的团队，以前要为文字、图片、音视频各配一个模型，现在可以试试一个模型统一处理，还能自己部署。0.9B 小版本对显卡要求低，适合先拿自家数据测效果；分数是团队自测，上线前要用自己的数据复核。</p></div>
+<div class="src"><span class="cred c-官方"><i></i>官方发布</span><span>来源：<a href='https://github.com/Tencent/WeMM-Embedding' rel='noopener' target='_blank'>GitHub 项目</a> · <a href='https://arxiv.org/abs/2612.15097' rel='noopener' target='_blank'>技术报告</a> · <a href='https://huggingface.co/tencent/WeMM-Embedding-Omni-9B' rel='noopener' target='_blank'>Hugging Face 模型页</a></span></div></article>
 <footer>每天几条 AI 新闻，讲清楚对普通人和企业意味着什么。每条都附来源；「传闻」表示还没有官方确认。内容由 AI 辅助整理，人工把关。</footer></main></body></html>
