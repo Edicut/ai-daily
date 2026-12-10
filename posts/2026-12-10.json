@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-10",
+  "title": "Claude 等工具时不再干等，Ultra 会员可在第三方编程工具里用 Gemini 4",
+  "intro": "今天看六条更新：Claude 接口的异步工具、Google AI Ultra 的第三方编程工具试点、Claude 团队作品库、Midjourney V9、实时伴奏模型和论文检索模型。",
+  "items": [
+    {
+      "title": "Claude 调用慢工具时可以先去做别的事",
+      "what": "Anthropic 12 月 9 日宣布异步工具在 Messages API 正式可用。开发者的程序收到一个要跑好几分钟的工具调用，比如跑测试、导数据，可以先回一句“已开始”，Claude 接着调用别的工具或回复用户，结果出来后再补交。Claude Managed Agents 里同一功能为公开测试版。同日，Managed Agents 的自定义工具也能设置自动审核，或者每次都要人工批准。支持 Claude Opus 4.8 及更新的模型，批量请求暂不支持。",
+      "meaning": "做智能体的团队，可以把测试、构建这类慢任务改成异步，减少用户干等的时间。要先确认自己的程序能把迟到的结果对回原来的调用，并留意 HIPAA 场景不能用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 更新日志",
+          "url": "https://claude.com/changelog/async-tools-keep-claude-working"
+        },
+        {
+          "name": "异步工具开发文档",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
+        }
+      ],
+      "image": "img/2026-12-10/async.jpg",
+      "image_credit": "Claude 更新日志，工具先返回 running 状态后 Claude 继续下一步"
+    },
+    {
+      "title": "Google AI Ultra 会员可以在 7 款第三方编程工具里用 Gemini 4",
+      "what": "Google 12 月 9 日开始为期 30 天的试点，到 2027 年 1 月 9 日结束。个人版 Google AI Ultra 订阅者和家庭组管理者，可以用个人 Google 账号登录 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi，调用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。这部分有单独的月度额度，Google 表示不占用 Antigravity、Gemini 应用和 AI Studio 的原有额度。家庭组成员、AI Pro 和企业、教育账号不在试点范围。",
+      "meaning": "已经订了 Ultra 的个人开发者，可以在常用的命令行工具里直接试 Gemini 4，不用另开 API 账单。写公司代码或商用项目，Google 仍建议用付费的 Gemini API 密钥。只在 Ultra 和 Gemini API 都开放的地区可用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+        }
+      ]
+    },
+    {
+      "title": "Claude 上线 Explore，同事做的小工具可以复制一份自己改",
+      "what": "Anthropic 12 月 9 日推出 Explore 测试版，网页版和桌面版可用。Team 和 Enterprise 团队有自己的 Explore 页，能看到同事分享出来的 Claude 作品，比如看板、计算器，可以直接用，也可以选“Make your own”复制一份私有版本再让 Claude 改。Team 默认开启，Enterprise 需要管理员在组织设置里打开。作者分享时关掉“Show on Explore”，作品就不会出现在这里。另有一个不用登录也能看的公共页，暂不对欧盟和英国开放。",
+      "meaning": "团队里有人做了好用的报价计算器或周报看板，其他人不用再从头描述需求。管理员上线前要提醒大家：复制品会带上原作品里自己有权看的数据，而且作品被展示时作者不会收到通知。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 更新日志",
+          "url": "https://claude.com/changelog/explore-is-now-in-beta"
+        },
+        {
+          "name": "Claude 帮助中心",
+          "url": "https://support.claude.com/en/articles/18944548"
+        }
+      ],
+      "image": "img/2026-12-10/explore.jpg",
+      "image_credit": "Claude 更新日志，Explore 按团队工具、创意工具、个人工具分类"
+    },
+    {
+      "title": "Midjourney 发布 V9，打字时就能预览出图",
+      "what": "Midjourney 当地 12 月 9 日发布 V9 图像模型。官方列出的更新有：边输入提示词边出预览图、4K 放大、新的编辑模型、更好的文字排版，以及应对更长、更复杂提示词的“思考模式”。官方随后表示，以前订阅过但目前没有付费的用户，登录后可以免费生成 25 张 V9 图片。",
+      "meaning": "做海报、封面需要图里带字的，可以重点试排版。官方还没公布 V9 的价格变化和评测数据，批量出图前先用小量任务看看耗时和费用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Midjourney 官方 X",
+          "url": "https://x.com/midjourney/status/2130759354194518145"
+        },
+        {
+          "name": "Midjourney 官方 X：老用户试用",
+          "url": "https://x.com/midjourney/status/2130785527070949681"
+        }
+      ]
+    },
+    {
+      "title": "Google 开源实时伴奏模型，边弹边给你配鼓和贝斯",
+      "what": "Google Magenta 团队 12 月 8 日发布开放权重模型 Magenta RealTime 3。它实时听你弹奏或哼唱的音频，按指定的风格和乐器角色同步生成伴奏，会提前 320 毫秒预测来保持合拍。模型 23 亿参数，代码 Apache 2.0 许可，权重 CC-BY 4.0 许可。实时运行需要 Apple Silicon 的 Pro 或 Max 芯片 Mac，离线生成也可以用 NVIDIA 显卡。官方说评测数据会在之后的技术报告里公布。",
+      "meaning": "有 M 系列 Pro/Max 芯片 Mac 的音乐人，可以下载官方 macOS 示例应用试一段即兴伴奏。用到作品里时，按 CC-BY 4.0 要求注明出处。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Magenta 官方博客",
+          "url": "https://magenta.withgoogle.com/magenta-realtime-3"
+        },
+        {
+          "name": "Hugging Face 模型页",
+          "url": "https://huggingface.co/google/magenta-realtime-3"
+        }
+      ]
+    },
+    {
+      "title": "Ai2 开源 SPECTER3，查论文和专利能读完整篇",
+      "what": "Ai2 12 月 8 日发布 SPECTER3，四个用于论文和专利检索的向量模型，参数从约 2.7 亿到 40 亿，同时公开评测集 SPECTER-Bench。新模型一次能读 3.2 万个 token，上一代 SPECTER2 只有 512。Ai2 公布的整库检索 Recall@100：SPECTER3-base 为 82.4%，SPECTER2 为 67.1%；最大的 SPECTER3-large 为 83.8%。",
+      "meaning": "做文献检索、专利查新或科研问答的团队，可以用自己的查询样本把它和现在用的向量模型对比一次。小模型省内存，Ai2 也测了把向量截短、压成 1 比特后的效果，库很大时可以先看这部分。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Ai2 官方博客",
+          "url": "https://allenai.org/blog/specter3"
+        },
+        {
+          "name": "Hugging Face 模型合集",
+          "url": "https://huggingface.co/collections/allenai/specter3"
+        }
+      ]
+    }
+  ]
+}
