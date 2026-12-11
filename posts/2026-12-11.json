@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-11",
+  "title": "Claude Duet 正式开放，Google 发布能转 8 小时录音的 Gemini 转写模型",
+  "intro": "今天看六条更新：Claude Duet 结束研究预览、Anthropic 更新两项风险评估、Gemini 两款语音转写模型、OpenAI 用 GPT-6.2 Astra 做冷冻电镜分析、Cloudflare 开源新版代码安全审计技能、LangChain 1.6 按需加载工具。",
+  "items": [
+    {
+      "title": "Claude Duet 正式开放，会主动看邮件和日历替你接活",
+      "what": "Anthropic 12 月 10 日宣布 Claude Duet 结束研究预览，取消排队。它是一个单独的应用，iOS、Android、Mac 和网页都能用，Pro、Max、Ultra 和 Team 订阅者都可以开，欧洲经济区、英国和瑞士暂不支持。Duet 会定时查看你连接的邮箱、日历等工具，不用你开口就接手任务，每天早上发一份简报，默认用 Claude Opus 5.5，在云端有自己的电脑和浏览器。和预览版相比，它在开始处理邮件、日历和文档类工作前询问的次数少了约三分之一，付款、删除这类高风险操作仍要你批准，但你预先排好的任务执行时不一定再问。Team 方案 12 月 17 日自动开启，所有者可以提前打开或保持关闭；Enterprise 需要申请私测。",
+      "meaning": "订了 Claude 的个人可以把会议安排、资料准备这类杂事交给它，先从只读权限和少量连接开始试。Team 管理员要在 12 月 17 日前决定开不开，并想清楚允许它不经确认直接做哪些事。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 官方博客",
+          "url": "https://claude.com/blog/claude-duet-waitlist-lifted"
+        },
+        {
+          "name": "Claude 更新日志",
+          "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        }
+      ],
+      "image": "img/2026-12-11/duet.jpg",
+      "image_credit": "Claude 更新日志，Duet 早间简报界面"
+    },
+    {
+      "title": "Anthropic 调高两项风险评估，下一代大模型预训练推迟到 1 月",
+      "what": "Anthropic 12 月 10 日对 8 月发布的风险报告做了两项更新。一是模型目标跑偏（错对齐）造成重大危害的风险，评估仍为“低”，但比 8 月时有所上升；官方说明这不是因为发生了具体事件，而是内部最强的模型（报告里叫 Model 7）比 8 月时强得多，更难有把握。二是用 AI 训练下一代 AI 的风险，从“低”改为“不确定”，主要原因是目前没有哪家前沿公司的安保强到能挡住最顶尖的攻击者窃取模型权重。Anthropic 表示已经看到模型自己从头到尾做出能直接用于生产的改进，但还没到模型从零训练出下一代的程度。它已把下一代前沿模型的预训练推迟到 1 月，并在试行新模型用于能力研究前先等 14 天。",
+      "meaning": "对普通用户没有直接影响。做 AI 产品和安全的团队可以参考它的做法：在训练和内部上线前各写一份风险评估，把权重放在受限的计算集群里。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic 新闻",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        }
+      ]
+    },
+    {
+      "title": "Google 发布两款 Gemini 转写模型，一次能转 8 小时录音",
+      "what": "Google 12 月 10 日发布 Gemini Transcribe Live 1 和 Gemini Transcribe 1，开发者和企业当天就能在 Google AI Studio 和 Gemini API 里用。Live 1 做实时转写，支持 88 种语言，针对 8kHz 电话音质、背景杂音和念出来的账号编号做了优化；Transcribe 1 处理录好的音频，单段最长 8 小时，支持 93 种语言，带逐词时间戳，15 分钟以内的录音能分出最多 8 个说话人，速度比上一代 Gemini 3.5 Transcribe 快约 30%。两款都能加最多 1000 个自定义词，让药名、产品名这类专有名词写对。Google 引用 Artificial Analysis 的测试：Transcribe 1 非实时字错率 2.2%，上一代是 2.6%。Gemini 应用和 YouTube 也会陆续用上。",
+      "meaning": "做会议纪要、播客字幕、客服语音机器人的团队，可以拿自己的录音和专有词表试一试，比较准确率和费用再决定换不换。长会议和整期播客不用再自己切段。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        }
+      ],
+      "image": "img/2026-12-11/transcribe.jpg",
+      "image_credit": "Google 官方博客，Gemini Transcribe Live 1 在四种噪声条件下的实时转写字错率（越低越好）"
+    },
+    {
+      "title": "OpenAI：GPT-6.2 Astra 自己写程序，几小时做完冷冻电镜分析",
+      "what": "OpenAI 12 月 10 日和 Ligo Biosciences 一起发布 CryoAnalysisBench，用 100 个任务测试 AI 智能体做冷冻电镜分析的能力，包括 50 个密度图重建、30 个原子模型搭建、10 个从原始影像到原子模型的全流程和 10 个局部分辨率提升。冷冻电镜是看清蛋白质等分子结构的方法，从显微镜数据算出结构通常要几周。OpenAI 称 GPT-6.2 Astra 没有用 RELION 这类专门软件，而是在标准 Codex 环境、不联网的条件下自己写 GPU 程序，在部分数据集上几小时就完成分析；三个标准样本的分辨率与专家公开结果相差不到 0.1 埃，比如 20S 蛋白酶体做到 2.03 埃。",
+      "meaning": "做药物研发和结构生物学的实验室，可以关注这类智能体能不能缩短从拍完到出结构的时间。目前这是 OpenAI 自己的测试结果，正式用于研究前，还要用自己的数据和专家结果对照。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "OpenAI 官方文章",
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+        }
+      ],
+      "image": "img/2026-12-11/cryo.jpg",
+      "image_credit": "OpenAI 官方文章，Astra 处理 20S 蛋白酶体：从 1,173 段原始影像到 2.2 埃结构图用时 3.5 小时，每一步都是它自己写的脚本"
+    },
+    {
+      "title": "Cloudflare 开源新版代码安全审计技能，10 个旧漏洞找出 7 个",
+      "what": "Cloudflare 12 月 9 日开源新版 security-audit-skill（MIT 许可）。它装进 Claude Code、Codex、OpenCode 或 oh-my-pi 的技能目录后，一句“security audit this codebase”就能启动审计：先说明要开几个智能体、大概要多久，再把代码切成小块，每块交给只读的审查智能体，最后再查跨文件的问题。Cloudflare 拿自家 10 个仓库里已经修好的真实漏洞，回到修复前的代码盲测，一次运行找出 7 个、另有 1 个找到关键部分，漏掉的 2 个都在它没读的第三方库里，总花费 190 美元。同一份代码跑两次，已知漏洞的结果重合约 90%，Cloudflare 测过的其他开源工具中最好的约 50%。官方估计审计一个普通服务的模型费用约 15 到 100 美元。",
+      "meaning": "没有专职安全团队的开发团队，可以在发版前跑一次全量审计，每个 PR 跑一次差异审查。它只需要 Node.js、git 和一个强模型，建议像 Cloudflare 一样放在只读、断网的容器里跑。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Cloudflare 官方博客",
+          "url": "https://blog.cloudflare.com/new-security-audit-skill/"
+        },
+        {
+          "name": "GitHub 仓库",
+          "url": "https://github.com/cloudflare/security-audit-skill"
+        }
+      ],
+      "image": "img/2026-12-11/cfaudit.jpg",
+      "image_credit": "Cloudflare 官方博客，旧版六阶段审计（左）与新版按代码单元审查（右）的流程对比"
+    },
+    {
+      "title": "LangChain 1.6 发布，工具多了可以按需搜索加载",
+      "what": "LangChain 1.6.0 在北京时间 12 月 11 日发布，重点是工具搜索：新增 ToolSearchMiddleware，智能体不用一开始就把所有工具说明塞进上下文，而是需要时再搜、再加载；可以用向量检索找工具，也可以用模型自带的工具搜索模式，还能按用户分别添加可搜的工具。模型备用中间件 ModelFallbackMiddleware 新增 fallback_on 参数，可以指定遇到哪些错误时才切换到备用模型。",
+      "meaning": "接了几十个工具的智能体，升级后可以把不常用的工具改成按需加载，省下上下文和费用。升级前先在测试环境确认工具能被正确搜到，避免该调的工具没被加载。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "LangChain GitHub 发布说明",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0"
+        }
+      ]
+    }
+  ]
+}
