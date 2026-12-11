@@ -63,8 +63,8 @@
     },
     {
       "title": "Cloudflare 开源新版代码安全审计技能，10 个旧漏洞找出 7 个",
-      "what": "Cloudflare 12 月 9 日开源新版 security-audit-skill（MIT 许可）。它装进 Claude Code、Codex、OpenCode 或 oh-my-pi 的技能目录后，一句“security audit this codebase”就能启动审计：先说明要开几个智能体、大概要多久，再把代码切成小块，每块交给只读的审查智能体，最后再查跨文件的问题。Cloudflare 拿自家 10 个仓库里已经修好的真实漏洞，回到修复前的代码盲测，一次运行找出 7 个、另有 1 个找到关键部分，漏掉的 2 个都在它没读的第三方库里，总花费 190 美元。同一份代码跑两次，已知漏洞的结果重合约 90%，Cloudflare 测过的其他开源工具中最好的约 50%。官方估计审计一个普通服务的模型费用约 15 到 100 美元。",
-      "meaning": "没有专职安全团队的开发团队，可以在发版前跑一次全量审计，每个 PR 跑一次差异审查。它只需要 Node.js、git 和一个强模型，建议像 Cloudflare 一样放在只读、断网的容器里跑。",
+      "what": "Cloudflare 12 月 9 日开源新版 security-audit-skill（MIT 许可）。它装进 Claude Code、Codex、OpenCode 或 oh-my-pi 的技能目录后，一句“security audit this codebase”就能启动审计：先说明要开几个智能体、大概要多久，再把代码切成小块，每块交给只读的检查智能体，最后再查跨文件的问题。Cloudflare 拿自家 10 个仓库里已经修好的真实漏洞，回到修复前的代码盲测，一次运行找出 7 个、另有 1 个找到关键部分，漏掉的 2 个都在它没读的第三方库里，总花费 190 美元。同一份代码跑两次，已知漏洞的结果重合约 90%，Cloudflare 测过的其他开源工具中最好的约 50%。官方估计审计一个普通服务的模型费用约 15 到 100 美元。",
+      "meaning": "没有专职安全团队的开发团队，可以在发版前跑一次全量审计，每个 PR 跑一次差异检查。它只需要 Node.js、git 和一个强模型，建议像 Cloudflare 一样放在只读、断网的容器里跑。",
       "credibility": "官方",
       "sources": [
         {
@@ -77,7 +77,7 @@
         }
       ],
       "image": "img/2026-12-11/cfaudit.jpg",
-      "image_credit": "Cloudflare 官方博客，旧版六阶段审计（左）与新版按代码单元审查（右）的流程对比"
+      "image_credit": "Cloudflare 官方博客，旧版六阶段审计（左）与新版按代码单元检查（右）的流程对比"
     },
     {
       "title": "LangChain 1.6 发布，工具多了可以按需搜索加载",
