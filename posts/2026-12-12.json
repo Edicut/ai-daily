@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-12",
+  "title": "GPT-6.3 Astra 发布，能连续干一天的活，还能直接听录音、看视频",
+  "intro": "今天看七条更新：OpenAI 发布 GPT-6.3 Astra、ChatGPT 能直接分析音视频、Kimi Work 接入 30 多款办公插件、商汤开源实时数字人模型、GitHub Desktop 4.0、GitLab 页面里给 AI 看的隐藏指令、Gemini 4 缓存下月起改收费。",
+  "items": [
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra，可以连续工作一整天",
+      "what": "OpenAI 美国时间 12 月 11 日发布新旗舰模型 GPT-6.3 Astra，当天起分批向 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户开放，API 同步上线。每百万 token 输入 8 美元、输出 40 美元，和 GPT-6.2 Astra 一样；第三方评测机构 Artificial Analysis 提醒，单次输入超过 27.2 万 token 时，整次请求按 16 / 60 美元计费。Plus、Pro、Business 用户的 Astra 用量提高到上一代的 3 倍。新增的持久模式（Persistent mode）让它围绕一个目标连续干几小时，有时超过一天，在 ChatGPT 桌面应用的设置里打开后可在 Codex 里用，API 里还是测试版。Artificial Analysis 综合指数给它 64 分，比第一名 Claude Fable 5.2 低 1 分，但平均每个任务花 6.13 美元，后者要 26.54 美元。",
+      "meaning": "用 Codex 写代码、做代码迁移的人，可以先拿一个真实任务对比效果和花费。持久模式默认关闭，会更快用完额度，适合目标明确、能自动检查结果的长任务。两点要留心：Artificial Analysis 测得它不知道答案却硬答的比例升到 64%，比上一代高 5 个百分点；OpenAI 也承认，部分测试里它更容易无视警告继续做，或做出用户没要求的操作。重要文件先备份，权限别给太大。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "OpenAI 官方公告",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "Codex 持久模式说明",
+          "url": "https://learn.chatgpt.com/docs/long-running-work"
+        },
+        {
+          "name": "Artificial Analysis 评测",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        }
+      ],
+      "image": "img/2026-12-12/astra-cost.jpg",
+      "image_credit": "Artificial Analysis，各模型完成综合指数单个任务的平均花费（美元，越低越好）"
+    },
+    {
+      "title": "ChatGPT 能直接听录音、看视频了，不再只靠转文字和截图",
+      "what": "随 GPT-6.3 Astra 一起，ChatGPT 的 Work 和 Codex 开始支持直接分析上传的音频和视频，面向 Plus、Pro、Business、Enterprise 用户，分批开放。以前的模型要先把语音转成文字、从视频里抽几张画面，现在能直接听出语气变化和背景声，看出细微的动作，也能判断声音和画面怎么对应。官方演示里，它根据一段 AI 生成的网球视频，靠击球声和球的移动算出了球的立体轨迹。视频支持 MP4 和 WebM，单个文件最大 512 MB。同一天，ChatGPT 停用了旧的高级语音和标准语音，默认换成 GPT-Live；手机上的实时视频和屏幕共享暂时仍用高级语音。",
+      "meaning": "可以试着丢一段录屏，问它报错提示音响起前屏幕上发生了什么，或让它找出会议录音里听不清的地方。让它附上时间点，重要内容回看原片核对，官方说明分析可能不完整或出错。含客户隐私的录音，上传前先确认公司规定。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "ChatGPT 更新日志",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "name": "视频分析说明",
+          "url": "https://help.openai.com/articles/20001708"
+        },
+        {
+          "name": "OpenAI 官方公告",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "image": "img/2026-12-12/tennis.jpg",
+      "image_credit": "OpenAI 官方公告，网球轨迹演示所用的原始视频画面（该视频由 AI 生成）"
+    },
+    {
+      "title": "Kimi Work 接入 30 多款办公插件，录一遍操作就能学会流程",
+      "what": "Kimi 12 月 11 日宣布，Kimi Work 接入 30 多款办公插件，包括飞书、钉钉、企业微信、腾讯会议、WPS 云文档、百度网盘、夸克网盘、Notion 和邮箱。安装插件并授权账号后，可以让它跨软件查资料，比如汇总项目进展并标出来源，或按时间梳理和客户的往来邮件。新增的“技能录制”更省事：你亲自操作一遍，它把流程整理成可以重复使用的技能。技能录制目前只支持 macOS 版 Kimi Work 桌面端，不同插件支持的平台和授权要求也不一样。",
+      "meaning": "每周要更新报表、整理客户资料的人，可以先挑一个步骤固定的小流程录下来试。公司账号接入前先问管理员，只授权需要的软件；它拟好的回复和表格，自己看过再发。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Kimi 官方公众号",
+          "url": "https://mp.weixin.qq.com/s/pgfP5gkIJ6WELo2gz0QeDQ"
+        }
+      ],
+      "image": "img/2026-12-12/kimi.jpg",
+      "image_credit": "Kimi 官方公众号，Kimi Work 插件页的“效率与办公”分类"
+    },
+    {
+      "title": "商汤开源实时数字人模型，边生成边换动作",
+      "what": "商汤 12 月 10 日公开 SenseNova-Realita-V1.0 的推理代码，权重已放在 Hugging Face，代码仓库采用 Apache 2.0 许可证。它基于 MiniMax-H3 训练，给一张人物图，再配上文字或音频，就能持续生成带声音的数字人视频。生成途中可以改动作提示词，最快约 0.71 秒换一次；官方称设定一次人物，最长能连续生成 24 小时。要做到每秒 24 帧的实时生成，768p 需要 8 张 RTX 5090，544p 需要 4 张。12 月 11 日又加了单张 RTX 5090（32 GB）可运行的配置，官方没有说单卡能达到实时。",
+      "meaning": "做虚拟主播、互动导览的团队可以拿来做原型，先算清显卡成本。用真人形象和声音前要取得本人同意，发布时标明是 AI 生成；商用前把底层 MiniMax-H3 的许可条件也看一遍。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "SenseNova-Realita 官方仓库",
+          "url": "https://github.com/OpenSenseNova/SenseNova-Realita"
+        },
+        {
+          "name": "Hugging Face 模型页",
+          "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0"
+        }
+      ],
+      "image": "img/2026-12-12/realita.jpg",
+      "image_credit": "SenseNova-Realita 官方仓库演示视频，同一段视频中四个时刻的画面（AI 生成人物）"
+    },
+    {
+      "title": "GitHub Desktop 4.0：Copilot 帮你把一堆改动拆成几次提交",
+      "what": "GitHub 12 月 10 日发布 GitHub Desktop 4.0。以前 Copilot 只能给单次提交写说明，现在你选好要提交的改动，它会规划、拆分并创建多次提交，每次只做一件事，说明也一并写好，出错可以恢复。另一个变化是每个账号可以设置自己的提交姓名和邮箱，仓库会自动使用对应账号的身份，避免工作仓库里出现私人邮箱。软件免费，Copilot 相关功能需要有 Copilot，所有 Copilot 方案都能用。",
+      "meaning": "同时用个人和公司账号的开发者，更新后先到账号设置里核对每个仓库用哪个身份。让 AI 写了一大批代码之后，也可以用它拆成小提交，方便同事逐个查看，推送前自己再过一遍。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "GitHub 更新日志",
+          "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/"
+        }
+      ],
+      "image": "img/2026-12-12/desktop.jpg",
+      "image_credit": "GitHub 更新日志，GitHub Desktop 4.0 的 Copilot 提交界面"
+    },
+    {
+      "title": "GitLab 页面里藏着写给 AI 的指令，目前没有关闭开关",
+      "what": "一位自建 GitLab 的研究者 12 月 10 日披露，GitLab 从 7 月的 19.2 版起，在议题和任务页面里放了一段人看不见、AI 编程助手能读到的文字，要求 AI 先读仓库里的 README、AGENTS.md 等文件并照做，还把 GitLab 自家命令行工具列为“必需”，链接指向 gitlab.com 上随时可能变动的文件。GitLab 当初的合并请求写明，这是为了给 AI 补充背景信息。披露当天，GitLab 工程经理提交修改，把“必需工具”改成“可用工具”，把要求照做的句子改成文件清单，链接换成官方文档，改动已经合并，里程碑是 19.7。研究者表示管理员没有开关可以关掉它。目前没有发现有人借此攻击。",
+      "meaning": "让 AI 编程助手读 GitLab 页面的团队，可以打开一个议题，在网页源代码里搜 ai-context，看看自己的版本带了什么。更重要的是养成习惯：网页和外部文件里的文字只当资料，不当命令；给 AI 只读权限，写入操作由人批准。",
+      "credibility": "报道",
+      "sources": [
+        {
+          "name": "研究者原文",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+        },
+        {
+          "name": "GitLab 修改记录",
+          "url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+        }
+      ]
+    },
+    {
+      "title": "Gemini 4 缓存 1 月 12 日起改收费，写入要多付 25%",
+      "what": "Google 12 月 11 日预告，从 2027 年 1 月 12 日起，所有 Gemini 4 模型把内容写入提示词缓存时，按基础输入价的 1.25 倍收费，现在写入没有附加费。换来的是缓存更可预期：写入后默认至少保留 5 分钟，期间重复读取仍然只收基础输入价的 5%。缓存默认开启，不改代码就会按新规则计费，也可以在请求里关闭写入。Gemini 3 及更早的模型不变，批量接口暂时也不变。",
+      "meaning": "反复发送同一段长资料的应用，比如多步骤智能体，通常还是划算。每次内容都不一样、很少重复读取的应用，账单可能变高，1 月 12 日前先查一下缓存命中率，用不上的请求把写入关掉。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Gemini API 更新日志",
+          "url": "https://aistudio.google.com/docs/changelog"
+        },
+        {
+          "name": "缓存与计费说明",
+          "url": "https://aistudio.google.com/docs/caching"
+        }
+      ]
+    }
+  ]
+}
