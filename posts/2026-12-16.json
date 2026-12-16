@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "title": "Claude Code 能语音对话了；谷歌 Gemini Decision 2 只打分不写字，按输入计费",
-  "intro": "今天看六条更新：Claude Code 网页版和桌面版可以语音对话、Claude Science 并入 Claude（个人版独立应用今天到期）、谷歌 Gemini Decision 2 上线、GitHub 拉取请求新增 Artifacts 标签页、谷歌音乐模型 Lyria 4 发布、Claude 桌面版新增直播模式。",
+  "intro": "今天看九条更新：Claude Code 网页版和桌面版可以语音对话、Claude Science 并入 Claude（个人版独立应用今天到期）、谷歌 Gemini Decision 2 上线、GitHub 拉取请求新增 Artifacts 标签页、谷歌音乐模型 Lyria 4 发布、Claude 桌面版新增直播模式、Anthropic 公开内部智能体规模数据、GitHub AI 代码扫描可每周自动运行、Copilot 云端会话能操作电脑。",
   "items": [
     {
       "title": "Claude Code 能语音对话了：边说边改代码，网页版和桌面版可用",
@@ -116,6 +116,52 @@
       ],
       "image": "",
       "image_credit": ""
+    },
+    {
+      "title": "Anthropic 公开内部智能体数据：同时在跑约 4.3 万个，超过员工 8 倍",
+      "brief": "在用多个 AI 智能体分工干活的开发团队，可以拿这份数据当参照：团队越大出结果越快，但收益递减，也会出现智能体互相制造流程、空转的情况。",
+      "what": "Anthropic 12 月 15 日发布研究文章《Evidence from scaling agents at Anthropic》。文中说，到 2026 年 10 月，公司内部最常用的智能体平台上同时运行约 4.3 万个智能体，员工约 5300 人；10 个及以上组队工作的智能体占比从 3 月的 1% 升到 10 月的 72%。按 Claude 自己估算的人工耗时，需要一个人干一周以上的工作占智能体产出的比例从约 4% 升到约 70%。在一项加速模型训练步骤的对照测试中，20 个智能体的团队 3 小时把训练步骤提速约 1.9 倍，5 个智能体的团队约 1.5 倍；14 项内部测试里，“团队扩展系数”在 0.38 到 0.91 之间。文章也写了反例：一个智能体团队给每条简单命令都加上脚本、版本号、计划和报告，一天内向另一个智能体请求许可 61,435 次。",
+      "meaning": "对开发者来说，多开几个智能体并行确实能更快拿到结果，适合能拆成互不依赖小块的任务（比如在大代码库里找同类问题）；需要前后衔接的任务加人收益有限。官方自己提醒，消息量和代码量会高估真实效率，智能体写的代码一个月后仍基本保留的约 75%，人写的约 85%。这些数字来自 Anthropic 内部平台，耗时和难度由 Claude 估算，不代表其他公司的情况。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic：Evidence from scaling agents at Anthropic",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        }
+      ],
+      "image": "img/2026-12-16/agents.jpg",
+      "image_credit": "Anthropic 原文图 3，2026 年 3–10 月内部智能体按团队规模的占比"
+    },
+    {
+      "title": "GitHub AI 代码扫描可以每周自动跑一次",
+      "brief": "用 GitHub Team 或企业云版、已开 AI Scan 的仓库，管理员在设置里打开 Weekly scan，默认分支每周自动用 AI 扫一遍安全问题，不用再手动点。",
+      "what": "GitHub 12 月 16 日在更新日志里宣布，仓库级 AI Scan 可以设置为每周在默认分支上自动运行，目前是公开预览。开启 AI Scan 后，仓库管理员和安全管理员可以在仓库设置里打开每周计划，也可以通过 REST API 的 scheduled_repository_scan 字段开关。每周扫描分散在一周内进行，第一次不一定马上运行，之后固定在同一天同一时间；想立刻看结果可以手动发起一次。代码扫描页面会显示上次扫描时间、是计划触发还是手动触发，以及下次计划时间。",
+      "meaning": "适合想持续发现新安全问题、又不想每次手动发起的团队。每次扫描（不管计划还是手动）都会消耗 Code Security AI 额度和 GitHub 托管运行器的 Actions 分钟数，开之前先算好用量。只支持 GitHub Team 和 GitHub Enterprise Cloud，自建的 GitHub Enterprise Server 不能用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "GitHub 更新日志：Weekly scheduled AI scans for repositories",
+          "url": "https://github.blog/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/"
+        }
+      ],
+      "image": "img/2026-12-16/ai-scan.jpg",
+      "image_credit": "GitHub 官方更新日志，仓库设置中的 AI Scan 与每周扫描开关"
+    },
+    {
+      "title": "GitHub Copilot 云端会话能操作电脑了：在沙盒里运行、测试和调试应用",
+      "brief": "用 Copilot 云端会话的开发者，可以让它在云端沙盒里打开桌面应用和浏览器测试改动，再看它发回的截图和录屏，本机不用先把环境装好。",
+      "what": "GitHub 12 月 15 日在更新日志里宣布，GitHub Copilot 的云端会话支持操作电脑：可以直接操作桌面应用、使用云端沙盒里预装的浏览器，在云端运行、测试和调试应用，并把操作过程的截图和视频发给用户查看改动效果。支持云端会话的地方都能用，包括 GitHub Copilot 应用、Visual Studio Code、github.com 和 GitHub Mobile。",
+      "meaning": "适合改了界面、想先看效果再合并的场景，比如在手机上让 Copilot 跑一遍页面再看录屏。它在云端沙盒里运行，不碰你本机的文件和登录；但测试结果仍要自己看截图和视频确认。官方这条更新没有写套餐范围和额度消耗，使用前看文档里的说明。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "GitHub 更新日志：GitHub Copilot now supports computer use in cloud sessions",
+          "url": "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+        }
+      ],
+      "image": "",
+      "image_credit": ""
     }
-  ]
+  ],
+  "updated": "20:44"
 }
