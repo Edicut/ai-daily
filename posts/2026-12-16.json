@@ -65,7 +65,7 @@
       "image_credit": ""
     },
     {
-      "title": "GitHub 拉取请求新增 Artifacts 标签页：测试报告、演示页面直接挂在 PR 上",
+      "title": "GitHub 拉取请求新增 Artifacts 标签页：分析报告、演示页面直接挂在 PR 上",
       "brief": "团队用 GitHub 评代码的，可以把性能分析、截图对比、交互演示挂到 PR 上，绑定具体提交，评审的人和 AI 智能体都能直接看。",
       "what": "GitHub 12 月 15 日在更新日志里宣布，拉取请求新增「Artifacts」标签页，进入公开预览，github.com 上所有人都能用，在「Feature Preview」里打开「Pull Request Artifacts」即可。Artifacts 是挂在 PR 上的 Markdown 或 HTML 附件：Markdown 可以放图片和视频，HTML 可以做成可交互页面。每个附件可以绑定到具体的提交，看得出它说的是哪个版本。智能体也能读取这些附件，用来排查回退、提出改进或确认修复。发布方式有三种：REST 接口、gh-pr-artifact 命令行扩展，以及 GitHub MCP Server（v2.3.0 及以上，打开 pull_request_artifacts 功能开关）。",
       "meaning": "以前塞在 PR 描述或评论里的测试截图、基准数据，现在可以作为附件按版本保存，代码改了也看得出哪份报告已经过时。让 AI 编程工具在 CI 里自动生成分析报告并挂上去，是比较顺手的用法。官方界面提示，预览 HTML 附件会运行其中的代码，可能向外部网站发送内容，公开仓库里要留意别人提交的附件。目前是预览版，接口和用法可能还会变。",
