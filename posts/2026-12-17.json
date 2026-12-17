@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-17",
+  "title": "谷歌 Gemini Live Duplex 1 能边看边听边说；Workspace 明年 2 月起要求外部智能体走 MCP",
+  "intro": "今天看五条更新：谷歌发布实时语音模型 Gemini Live Duplex 1 和 Gemini Live 1、Google Workspace 新条款要求外部 AI 智能体改走官方 MCP、谷歌网络安全模型 Gemini Titanium 只对审核过的合作方开放、Meta 发布 Muse Video 2 和 Muse Image 2、Anthropic 与 Arm 推进让智能体操作实体设备的 Model Hardware Standard。",
+  "items": [
+    {
+      "title": "谷歌发布 Gemini Live Duplex 1：能边看摄像头边听边说，插话不用等它说完",
+      "brief": "做语音助手、语音客服的开发者，今天就能在 Google AI Studio 试这两款模型；普通用户在 Gemini 手机应用里用到的是 Gemini Live 1。",
+      "what": "谷歌 12 月 16 日发布两款实时语音模型。Gemini Live Duplex 1 是谷歌第一款全双工模型，能同时看（摄像头和屏幕）、听和说：用户中途插一句「嗯」「对」不会打断它，它也会在用户说话时给出简短回应，发现错误时主动插话；官方说它主要针对英语优化。Gemini Live 1 是给生产环境语音智能体用的升级版，支持 70 多种语言和 2000 多种音色，多步调用工具时说话更自然。在 Artificial Analysis 的语音对语音指数里，Gemini Live Duplex 1 排第一（90.9 分），Gemini Live 1 排第三。两款模型今天起可在 Google AI Studio 试用，开发者可通过 Gemini Live API 用 WebRTC 和 WebSocket 接入，缓存的输入 token 打 95% 的折扣；Gemini Live 1 同时在 Gemini 手机应用的 Gemini Live 里推送。",
+      "meaning": "语音对话以前是「你说完、它再说」，被打断就停住。全双工让它更像真人通话，适合陪练、头脑风暴、边看屏幕边讲解这类场景。做语音客服的企业更该关注 Gemini Live 1 的多语言任务完成率和缓存降价，长对话成本会低不少。限制也要看清：Duplex 1 主要优化英语，中文效果官方没给数据；模型输出的声音都带不可听见的水印；排行榜分数是官方转引的第三方测评，实际效果以自己业务测试为准。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google 博客：Gemini Live 1 and Gemini Live Duplex 1",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        }
+      ],
+      "image": "img/2026-12-17/duplex.jpg",
+      "image_credit": "Google 官方博客，Artificial Analysis 语音对语音指数对比表"
+    },
+    {
+      "title": "Google Workspace 新条款：明年 2 月 1 日起，外部 AI 智能体读 Gmail 和云端硬盘必须走官方 MCP",
+      "brief": "如果你用第三方 AI 工具或自己写的智能体连 Gmail、Google 日历、云端硬盘，2027 年 2 月 1 日前要确认它改走谷歌的 MCP 服务器或 Workspace 命令行工具。",
+      "what": "谷歌开发者文档写明（页面 12 月 9 日更新，本周被科技媒体集中报道），新的《Workspace AI Tools Addendum》2027 年 2 月 1 日生效：由 AI 智能体驱动、访问 Workspace 数据的外部工具，必须通过谷歌提供的 MCP 服务器或 Google Workspace 命令行工具（gwscli），不能再直接调用普通 API；企业内部自用的智能体不受这条限制。条款还规定，向量索引、记忆索引、用户画像这类从 Workspace 推导出的信息最多保存 30 天，用户数据和推导信息都不能用于训练、微调或蒸馏模型，断开授权后都不得保留。计费方面，免费的 Standard Tier 每个项目每个产品每天最多 5000 次 MCP 请求；2027 年 4 月 1 日起，付费的 Scaled Tier 对 Gmail、日历、云端硬盘的 MCP 调用从第一次请求就开始计费。",
+      "meaning": "这是谷歌给「AI 智能体读你邮箱」立的规矩：数据走官方通道、长期记忆不能超过 30 天、不能拿去训练模型。用户的数据更可控，但依赖长期邮件记忆的 AI 助手可能要频繁重建索引。开发者要在 2 月前把直连 REST API 的代码迁到 MCP 或 gwscli，并估算 4 月后的调用费用。条款没有点名 Claude、ChatGPT 等现有连接器是否要改，个人账号和企业账号的区分也写得不清楚，等各家服务的通知。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google Workspace：Workspace AI Tools Addendum",
+          "url": "https://workspace.google.com/terms/ai-tools"
+        },
+        {
+          "name": "Google for Developers：Workspace API 和 MCP 服务器的用量档位与配额",
+          "url": "https://developers.google.com/workspace/guides/quota-usage-tiers"
+        },
+        {
+          "name": "Android Authority 报道",
+          "url": "https://www.androidauthority.com/google-ai-agent-rules-gmail-drive-mcp-30-day-limit-3747088/"
+        }
+      ],
+      "image": "",
+      "image_credit": ""
+    },
+    {
+      "title": "谷歌发布网络安全模型 Gemini Titanium：48 小时帮研究者找出 100 多个零日漏洞，只给审核过的合作方用",
+      "brief": "普通开发者用不上，但它说明 AI 找漏洞的速度在变快：自己维护的开源项目和网站要更勤地升级依赖、处理安全报告。",
+      "what": "谷歌 12 月 16 日发布 Gemini Titanium，定位是做网络防御的前沿安全模型，只通过新设的 Fairwind Beacon 档位提供给审核过的合作方（关键基础设施运营方、授权的红队和安全研究机构等）。谷歌说，五位安全研究者和团队拿到 48 小时试用，就在互联网上的关键系统里找出并报告了 100 多个此前未知的漏洞（零日漏洞），都在走负责任披露流程；在 Chromium 代码上，它找到的已验证漏洞是同级模型的 5 倍，其中 140 个此前未知。官方测评里，它在 SEC-bench Pro 漏洞发现上通过率 92.2%，在逆向工程测试 SRE-Bench 上 99.2%。CrowdStrike、Palo Alto Networks、Zscaler 等安全公司已参与测试。",
+      "meaning": "这类模型对防守方是加速器，对攻击方也是警报：漏洞被发现、被利用的时间都会缩短。企业的做法是缩短补丁周期，关注依赖库的安全公告；开源维护者可能会收到更多 AI 发现的漏洞报告。注意这些数字都是谷歌自己和合作方的测评，模型不公开售卖，个人开发者申请不到。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google 博客：Advancing frontier cyber defense with Gemini Titanium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        }
+      ],
+      "image": "img/2026-12-17/titanium.jpg",
+      "image_credit": "Google 官方博客，Gemini Titanium 安全测评对比表"
+    },
+    {
+      "title": "Meta 发布 Muse Video 2 和 Muse Image 2：一句话生成带同步音效的视频，单段最长 30 秒",
+      "brief": "在 Instagram、WhatsApp、Edits 和 Meta AI 里做短视频、做图的创作者和小商家可以直接用；开发者能通过 Meta Model API 调用。",
+      "what": "Meta 12 月 16 日发布 Muse Video 2 和 Muse Image 2。Muse Video 2 单段视频最长 30 秒，声音和画面动作同步；长一点的故事，Muse 能按一个请求分多个场景生成再拼起来，也能接着已有片段往下续拍，保持动作、光线和声音连贯。剪辑时可以选中某一帧，用文字说明在这个时间点要改什么。Muse Image 2 提升了人像、商品、海报、场景和插画的真实感。新模型已在 Meta AI、Instagram、Edits、WhatsApp 和 Messenger 里上线，开发者可通过 Meta Model API 和 Muse Code 使用；在 Muse 和 Meta AI 里生成的图片视频带不可见水印，在 Meta 的应用里分享时会被标为 AI 生成。",
+      "meaning": "对短视频创作者和小商家，带同步声音的 30 秒片段已经能直接当素材或广告用，省去配音配乐。广告主在 Meta 投放工具里也会用上这两个模型。要注意 AI 生成内容会被平台标注，转发到其他平台前看清各平台的标注要求；Meta AI 在部分地区不可用，官方没有列出具体开放地区。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Meta 官方新闻：Tell Your Story With New Muse Image and Video Features",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+        }
+      ],
+      "image": "img/2026-12-17/muse.jpg",
+      "image_credit": "Meta 官方新闻稿演示视频截图，Muse 根据一句话生成 20 秒视频"
+    },
+    {
+      "title": "Anthropic 联合 Arm 推进 Model Hardware Standard：让 AI 智能体安全操作传感器、机械臂等实体设备",
+      "brief": "做实验室自动化、工厂设备、机器人的团队可以关注：这套标准准备开源，以后设备厂商接入 AI 智能体可能有统一接口。",
+      "what": "Anthropic 12 月 16 日宣布，过去一年与 HHMI Janelia 研究园区、Arm 合作推进 Model Hardware Standard（MHS，模型硬件标准）。这是一套让 AI 智能体安全操作实体设备的规范，目前是研究预览，智能体用同一套接口控制不同设备，每台设备有自己的安全限制。Arm 是主要共同开发方，帮它从单台设备扩展到联网的设备群，并让它能跑在温度传感器里那种低功耗芯片上。Infineon 在让芯片兼容 MHS，Universal Robots 已用 MHS 让智能体给机械臂编程，AWS 正把 MHS 加进开源智能体工具包 Strands Agents。Anthropic 说正和 Arm、HHMI Janelia 准备把标准开源。",
+      "meaning": "MCP 让智能体能调用软件工具，MHS 想做的是让智能体调用实体设备。对企业来说，现阶段还只是研究预览，适合实验室、制造业团队先了解和申请试点；真正大范围用，要等开源规范发布和更多设备厂商支持。让 AI 直接控制设备，安全限制怎么设、谁来批准操作，是落地前要想清楚的事。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic：Advancing the Model Hardware Standard with Arm",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+        }
+      ],
+      "image": "",
+      "image_credit": ""
+    }
+  ]
+}
