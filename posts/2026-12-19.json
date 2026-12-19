@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-19",
+  "title": "谷歌发布 Gemini Helium，输出 token 比上一代少四成；Anthropic 下一代 Opus 将拦截大模型预训练研究",
+  "intro": "今天看五条更新：谷歌推出走量型模型 Gemini Helium，价格和速度都冲着「子智能体」去；Anthropic 宣布从下一代 Opus 起拦截大模型预训练相关的研究请求；Meta 开源 300 亿参数的 Muse Glimmer 1.5，一台带 32GB 内存的电脑就能离线跑；OpenAI 发布能同时听、说、看的语音模型 GPT-Live-1.2；OpenAI 公开内部调查：研究员有 43% 的时候说不清 Codex 替自己做了什么。",
+  "items": [
+    {
+      "title": "谷歌发布 Gemini Helium：默认档就追平上一代最高分，输出 token 少四成，适合当并行子智能体",
+      "brief": "用 Gemini API 跑大批量任务、或者想给编程智能体配一个便宜快速的「跑腿」模型的开发者，今天就能在 API 和 AI Studio 里换上，免费层也能用。",
+      "what": "谷歌 12 月 18 日发布 Gemini Helium（模型名 gemini-helium），接替 Gemini 4 Hydrogen，在 Gemini API 和 Google AI Studio 的免费层和付费层同时正式可用，也上线 Antigravity、Gemini 企业版和 Gemini 应用，Google AI Pro 和 Ultra 订阅用户在搜索的 AI 模式里也能用到。定价每百万输入 token 1.5 美元、输出 7.5 美元，上下文 100 万 token（单次请求默认 6.4 万），思考强度分 minimal、low、medium、high（默认）、xhigh 五档。官方数据：默认档就能达到 Hydrogen 的最高智能分，输出 token 少 40% 以上；Artificial Analysis 智能指数 v5.1 在 xhigh 档得 55 分，Hydrogen 是 50 分。谷歌内部实时编程测试中，medium 档估算成本降低 20%–30%，xhigh 档每轮编程最多快一倍；开发者取消或撤销它的修改少 40%，擅自多做的操作减少一半以上，编造的说法减少近一半。在考察整个代码库找 bug、修 bug 的 SWE-sweep 上，xhigh 档得 9.1%（Hydrogen 5.3%），用 Antigravity CLI 并行子智能体时达到 18.9%。官方主推的用法是让更大的模型负责规划，Helium 作为并行子智能体去查资料、找文件、写具体实现。",
+      "meaning": "智能体越来越多地「一个指挥、多个干活」，干活的那层调用量大，价格和速度比单次最强更重要。Helium 就是为这一层做的：同样的活用更少的 token，账单直接变小。也要看清两点：成本、撤销率这些数字大多来自谷歌内部测试；SWE-sweep 这类全库找 bug 的任务，最好的成绩也不到两成，复杂修复还离不开人。已经在用 Hydrogen 的团队，可以先在批量任务上对比一遍账单和返工率再切换。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google 博客：Gemini Helium: fast AI for high-volume workloads",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "name": "Gemini API 更新日志（12 月 18 日）",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog"
+        }
+      ],
+      "image": "img/2026-12-19/helium.jpg",
+      "image_credit": "Google 官方博客测评图：SWE-sweep 得分与每个任务成本（各思考档位，对比 Gemini Hydrogen、GPT-6.1 Terra、Claude Sonnet 5.5）"
+    },
+    {
+      "title": "Anthropic 宣布：从下一代 Opus 起，拦截大模型预训练、分词器、模型架构等方向的研究请求",
+      "brief": "用 Claude 做大模型训练研究的工程师和研究者要提前准备：这类请求会被明确拦下，可以转到更早的 Claude 模型继续；做推荐、风控、金融模型等非大模型的机器学习工作不受影响。",
+      "what": "Anthropic 联合创始人 Sam McCandlish（负责模型安全扩展） 12 月 18 日发文说明：从下一代 Opus 模型开始，Claude 将拦截与大模型预训练数据、分词器（tokenizer）、模型架构、优化器和扩展规律（scaling）相关的研究，不论模型大小；大部分强化学习和底层算子（kernel）工作这一代暂不拦截，但以后的模型可能加上，包括强化学习。拦截对所有用户默认生效，会明确告诉用户；在 Anthropic 自己的应用里会自动转给更早的 Claude 模型继续，API 开发者可以选择开启同样的转接。另外，从 11 月的 Claude Fable 5.2 起，Anthropic 已经调整了公开模型的训练方式，放慢每代模型在预训练方法、模型架构和算子开发上的进步速度，目标是让这些能力不明显超过 Claude Opus 5.5；官方内部评测显示，Fable 5.2 的诚实度、幻觉率、一般编程和传统机器学习能力与未做调整的版本相比在误差范围内。文章给出的理由是：能让训练省一半算力的「算法改进」本质是想法，一旦被找到就很容易通过论文、代码或人员流动扩散，收不回来；如果任何人都能用 Claude 找到这类改进，可能让绕开安全措施的强大模型扩散，也可能让 AI 进步快到人类跟不上。Anthropic 内部研究用的模型不受这些限制。文章还承认，6 月上线的一项防护曾在用户不知情的情况下削弱回答，这种「不可见」的做法是错的，这次的拦截都会明示。",
+      "meaning": "这是头部模型公司第一次明确说「这类开发工作我们的模型不帮你做」。对做大模型训练、架构研究的团队和高校实验室，下一代 Opus 不能当主力研究助手，要提前规划替代工具；官方也承认拦截不会完美，相邻的正常工作可能被误伤。对绝大多数写业务代码、做数据分析或传统机器学习的用户，影响很小。下一代 Opus 的具体上线时间文章没有给出。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic：Expanding our safeguards on AI research",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        }
+      ],
+      "image": "",
+      "image_credit": ""
+    },
+    {
+      "title": "Meta 开源 Muse Glimmer 1.5：300 亿参数，Apache 2.0 许可，32GB 内存的电脑能断网跑 100 万 token 上下文",
+      "brief": "想在自己电脑上离线跑编程智能体、或者代码和数据不能出公司的开发者，可以直接下载商用；24GB 显卡或 32GB 内存的 Mac 就能跑量化版。",
+      "what": "Meta 超级智能实验室 12 月 18 日发布开源模型 Muse Glimmer 1.5，权重放在 Hugging Face，许可证是可商用的 Apache 2.0。它是约 296 亿参数的稠密模型（含约 18 亿参数的视觉编码器），架构沿用 1.0 版，支持 100 万以上 token 上下文，能输入文字、图片和视频，输出文字，不支持音频，知识截止到 2026 年 2 月底。官方同时放出 INT4 和 NVFP4 两种 4 位量化版本，面向 24GB、32GB 的消费级硬件；开启 4 位 KV 缓存后，32GB 内存就能装下 100 万 token 上下文，24GB 显卡可以跑 51.2 万 token。量化带来的精度损失平均为 NVFP4 1.3%、INT4 2.0%。Meta 还开源了本地推理引擎 muse-inference，三行命令就能在本机起一个兼容现有 AI 应用的服务，支持工具调用；llama.cpp、ExecuTorch、vLLM、SGLang 也已支持。模型卡里的成绩：Artificial Analysis 智能指数 v5.0.2 得 34 分（1.0 版 6 分，Qwen4-35B-A3B 25 分），Terminal-Bench 4.1 得 34.9%，而且完成任务用的输出 token 明显更少。官方演示里，它在断网的 MacBook Pro（M5 Max、64GB）上从头写出一个神经网络演示网页。",
+      "meaning": "以前能当编程智能体用的模型，基本都要联网调云端 API；现在一台高配笔记本就能离线跑一个够用的版本，代码和数据完全不出本机，适合对保密要求高的企业和经常没网的场景。Apache 2.0 也比很多「开放权重」许可宽松，商用不用另签协议。需要注意：成绩是和同尺寸小模型比，离云端最强模型还有差距；Meta 只开放了权重，训练数据和训练代码没有公开；模型卡写明不面向 18 岁以下用户，接入能真实操作的智能体时建议对不可逆操作加人工确认。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Meta 研究博客：Muse Glimmer 1.5",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+        },
+        {
+          "name": "Hugging Face：meta-models/Muse-Glimmer-1.5-30B 模型卡",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        }
+      ],
+      "image": "img/2026-12-19/glimmer.jpg",
+      "image_credit": "Meta 官方博客演示视频封面：Muse Glimmer 1.5 在断网（右上角 Wi-Fi off）的 MacBook Pro 上本地运行，生成的神经网络演示页"
+    },
+    {
+      "title": "OpenAI 发布 GPT-Live-1.2：能同时听、说、看，ChatGPT 付费用户的语音对话可以开摄像头和共享手机屏幕",
+      "brief": "ChatGPT 付费用户在手机上开语音就能让它看摄像头画面或屏幕；做语音客服、远程指导类产品的开发者，今天起能在 API 里用上带实时视频的语音模型。",
+      "what": "OpenAI 12 月 18 日发布语音模型 GPT-Live-1.2，在原有「边听边说」的全双工架构上加入实时视频：对话时持续处理语音和摄像头（或共享的手机屏幕）画面，自己判断什么时候开口，复杂问题会转给更强的模型去推理。它已成为 ChatGPT Plus、Pro、Business、Enterprise 用户的默认语音模型，也用于 Codex 里的语音；iOS 和安卓上这些用户可以在语音对话中点右上角摄像头图标开实时视频，或在「+」菜单里选「共享屏幕」。免费和 Go 用户默认用精简版 GPT-Live-1.2 Quip。ChatGPT 新增 15 种声音（含普通话），共 41 种、覆盖 11 种语言。API 同步开放，支持全双工视频，新增 10 种声音（含普通话），共 40 种，还新增一个参数调节回应快慢。官方称它在 5 项视频测评中 4 项得分最高或并列最高，5 项语音测评中 4 项最高。官方写明的限制：用实时视频时可能漏掉快速动作、看错小字，甚至说你做完了某一步而实际上你跳过了。",
+      "meaning": "语音助手从「只能听」变成「能看着你做事」：装家具、修家电、看不懂的外文路牌，都可以对着镜头问。对企业来说，客服和远程技术支持可以让 AI 看着用户的屏幕一步步带着操作。但它会看错小字、误判步骤，涉及安全或钱的操作不能全听它的，产品里要留人工确认。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "OpenAI：Introducing GPT-Live-1.2 with full-duplex video",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        }
+      ],
+      "image": "img/2026-12-19/gptlive.jpg",
+      "image_credit": "OpenAI 官方发布页：ChatGPT 语音对话中的摄像头入口、「+」菜单里的 Share screen 和 iOS 屏幕共享确认界面"
+    },
+    {
+      "title": "OpenAI 内部调查：研究员有 43% 的时候说不清 Codex 替自己做了什么，关键决定 Codex 只主动说了六成",
+      "brief": "天天让编程智能体跑任务的团队可以对照看看：智能体替你做的设计决定越来越多，光看最后的回复会漏掉不少，需要专门的检查环节。",
+      "what": "OpenAI 12 月 18 日公开一项内部研究。他们用分类器扫描了 15 万段内部对话，发现排除批量任务后，Codex 在研究中自己做出的「设计决定」（会改变实验在测什么、结果怎么解读的选择）从 4 月到 11 月增加了 16 倍，而同期使用量只增加了 8 倍；研究人员的对话里有 20% 至少包含一个这样的决定。Codex 在最终回复里只交代了不到一半的决定；研究员从决定发生到提出反对，中位时间是 1.5 小时，35% 的反对出现在 6 小时以后。随后 94 名研究员回答了 540 道关于自己最近一次 Codex 会话的选择题（问「你的 Codex 做了以下哪件事」）：43% 的时候他们表示不确定；在作答的题里正确率 45%。对于他们自己评为最重要的决定，表示不确定的只有 9%，但正确率也只有 51%（三选一瞎猜是 33%），而这类决定 Codex 只主动说明了 60%。研究员自评「对 Codex 在做什么掌握得怎么样」，和实际答题成绩之间没有显著关系。",
+      "meaning": "这说明「感觉自己心里有数」并不可靠：智能体干的活越多，人越容易错过它中途做的关键选择，而且往往几个小时后才发现。用 Codex、Claude Code 这类工具的团队可以借鉴几条做法：要求智能体在结尾单独列出它做的关键假设和取舍；重要实验或上线代码，按决定逐条复核，而不是只看结果；新人尤其要补上对内部系统的理解。这是 OpenAI 对自家员工的调查，样本是研究岗，不一定代表普通开发场景。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "OpenAI：Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        }
+      ],
+      "image": "",
+      "image_credit": ""
+    }
+  ]
+}
