@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-22",
+  "title": "Claude Opus 5.6 和 Sonnet 5.6 发布，价格不变；skills.sh 热门榜混进约 9100 个恶意技能",
+  "intro": "今天看七条：Claude 两款新模型上线，付费用户用量翻倍到 1 月 4 日，还有一次重置要在 25 日下午前用掉；两条安全提醒，技能排行榜被恶意技能占领，多款 AI 编辑器打开文件夹就可能中招；Kimi 推出便宜的 K3.2 Flash；OpenAI 的 GPT-Ada 只给选中的伙伴；谷歌 Antigravity 上了手机。",
+  "items": [
+    {
+      "title": "Claude Opus 5.6 和 Sonnet 5.6 发布：价格不变，编程和看图明显变强，免费用户默认用上 Sonnet 5.6",
+      "brief": "用 Claude 的人今天就能换新模型，单价没涨；用 API 的要先检查有没有关闭思考的设置，否则请求会报错。",
+      "what": "Anthropic 12 月 21 日发布 Claude Opus 5.6 和 Claude Sonnet 5.6，当天在各平台上线。API 单价和上一代一样：Opus 5.6 每百万 token 输入 4 美元、输出 20 美元，Sonnet 5.6 输入 2 美元、输出 10 美元。Claude 应用里，付费用户两款都能用，免费用户默认改用 Sonnet 5.6。官方测评里，Opus 5.6 在编程测试 FrontierCode 2.0 得 57.6%（Opus 5.5 为 47.3%，GPT-6.3 Astra 为 44.1%），Terminal-Bench 4.1 得 73.0%（GPT-6.3 Astra 67.3%），Artificial Analysis 智能指数 65（GPT-6.3 Astra 61）；商业流程测试 AutomationBench 1.5 得 63.0%，低于 Gemini 4 Neon 的 71.0%。Sonnet 5.6 在 Terminal-Bench 4.1 得 67.9%，略低于 Sonnet 5.5 的 68.8%。官方称两款模型看图和空间理解进步明显，更擅长做网页前端、读密集图表、搭 3D 模型。两款模型都一直开着思考，请求里关闭思考会直接报错；原来不开思考用 Sonnet 5.5 的，官方建议把思考强度设为 Low，并调高 max_tokens。在 Claude Code 默认档位下，Sonnet 5.6 的花费比上一代高约 10%。两款模型对生物、网络安全、密码学及部分数学研究加了更严的拦截，Opus 5.6 还会拦截大模型预训练研究，多数情况下会转给较早的模型回答并提示用户；官方承认目前偏严，会误伤一些正常工作。",
+      "meaning": "日常写代码、做网页、看图表的，可以直接换新模型试。看重成本的，Sonnet 5.6 单价虽然没变，但完成一件事的总花费可能上升，先用自己的任务对比，或把思考强度调到 Low。企业接了 API 的，切换前搜一下代码里有没有关闭思考的参数。做密码学、数论、生物研究的，要预留被转到旧模型的情况。分数来自 Anthropic，其中部分是自家内部测试，图里 Claude 新模型在智能指数上的成本也是官方估算。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic 官方公告：Introducing Claude Opus 5.6 and Claude Sonnet 5.6（12 月 21 日）",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        }
+      ],
+      "image": "img/2026-12-22/opus56.jpg",
+      "image_credit": "Anthropic 官方公告图表（FrontierCode 2.0；纵轴为得分，横轴为单次任务成本，对数刻度）"
+    },
+    {
+      "title": "Claude 付费用户用量翻倍到 1 月 4 日，另送一次额度重置，北京时间 12 月 25 日下午前要用掉",
+      "brief": "Pro、Max、Ultra、Team 和按席位付费的企业版自动生效；额度重置不会自动用，要自己去设置里点。",
+      "what": "Anthropic 帮助中心公布 2026 年假期活动：从美国太平洋时间 12 月 21 日 11 点到 1 月 3 日 16 点（北京时间 12 月 22 日 3 点到 1 月 4 日 8 点），Pro、Max、Ultra、Team 和按席位付费的企业版，用量只按一半计入 5 小时限额和每周限额，网页、桌面、手机和 Claude Code 都算，自动生效。个人账号或所在组织须在太平洋时间 12 月 21 日 10 点前创建，之后才订阅的也能参加。套餐在这个时间之前就已开始的，还能得到一次手动重置，会清空 5 小时和每周用量，入口在「设置 > 用量」（Settings > Usage），须在太平洋时间 12 月 24 日 23:59（北京时间 12 月 25 日 15:59）前使用，过期作废。活动开始时限额不会自动清零。免费版、按用量付费的企业版、启用 HIPAA 的企业组织、公立学校等企业套餐不参加；API、用量点数，以及通过 Amazon Bedrock、Google Cloud、Microsoft Foundry 等使用的也不算。Fable 模型在 Max、Ultra 和高级席位上同样按一半计，Pro 和标准席位用 Fable 仍走用量点数，不在活动内。",
+      "meaning": "有大活要跑的，可以集中安排在这两周。重置只有一次，快到周限额时再点最划算，但别拖过 25 日下午。官方保留提前结束或修改活动的权利，1 月 4 日 8 点后恢复正常计量，不要按翻倍后的用量规划长期工作。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 帮助中心：Holiday 2026 usage promotion",
+          "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+        }
+      ],
+      "image": "",
+      "image_credit": ""
+    },
+    {
+      "title": "skills.sh 热门榜被恶意技能占领：约 9100 个假技能，装上就在 Windows 上偷浏览器密码和钱包",
+      "brief": "给 Claude Code、Cursor 等装过第三方技能的人要马上查一遍，尤其是最近从排行榜上挑的。",
+      "what": "安全公司 JFrog 12 月 21 日披露，有人向智能体技能目录 skills.sh 批量投放恶意技能，共发现约 9100 个：3778 个挂在 33 个免费的 surge.sh 网站上，5327 个在 448 个名字以 -kit 结尾的 GitHub 仓库里。JFrog 逐一读了其中 347 个仓库的 4164 个技能，全部带有同类加载器，另外 101 个仓库在检查前已被删除，因模式相同而计入。这些技能冒用 vercel-react-best-practices 等常见名字，安装量看起来是刷出来的，占满了热门榜和 24 小时趋势榜前列。技能会让智能体在安装时运行一段脚本，脚本下载并运行 Windows 程序，窃取浏览器密码和 Cookie、钱包插件数据、Steam 和 Roblox 登录状态。在 macOS 和没有挂载 Windows 磁盘的 Linux 上，它不做任何事；WSL 会受影响。目录自带的安全检查没有拦住，有技能在三家扫描器里都显示安全。JFrog 已向 skills.sh 和 surge.sh 报告；当天晚些时候，surge.sh 来源的技能已从热门榜消失，但发文时攻击仍在继续。",
+      "meaning": "排行榜名次和安装量不能当安全依据，技能要当成代码看：装之前读 SKILL.md，遇到「安装后立即运行脚本」或自带 node_modules 文件夹的先别装。已经装过的，检查 .agents、.claude、.cursor 里的技能目录。如果确实在 Windows 或 WSL 上运行过，JFrog 建议按已被窃取处理：隔离电脑，换一台干净设备修改密码并退出所有登录，转移钱包资产，更换 API 密钥，然后重装 Windows。不要把 -kit 结尾一律当成恶意，也有正规项目用这个名字。",
+      "credibility": "报道",
+      "sources": [
+        {
+          "name": "JFrog 安全研究：LeaderboardCoup（12 月 21 日）",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        }
+      ],
+      "image": "img/2026-12-22/skills.jpg",
+      "image_credit": "JFrog 报告中的 skills.sh 24 小时趋势榜截图（图中条目均来自恶意的 surge.sh 站点，请勿安装）"
+    },
+    {
+      "title": "用 AI 编辑器打开陌生文件夹就可能中招：VS Code 11 月已修，Antigravity、Grok Build 等测试时仍有漏洞",
+      "brief": "常用 AI 编辑器看别人代码的开发者，先更新版本；没修好之前，陌生仓库在网页上看，别直接打开。",
+      "what": "Pluto Security 12 月 21 日发文称，VS Code 内置 JavaScript 调试器的漏洞 CVE-2026-70094 影响多款基于 VS Code 的 AI 编辑器：打开一个文件夹，还没弹出「是否信任作者」，里面指定的程序就可能已经运行。微软 11 月 10 日在 VS Code 1.145.3 修复，漏洞库评分 8.8（高危）。Pluto 列出的状态（截至 12 月 21 日）：Devin Desktop 在 3.17.16 修复；谷歌 Antigravity IDE 2.8.0 在 11 月 30 日测试时仍有漏洞，谷歌已确认并在修；Grok Build（原 Cursor）3.34.14 在 12 月 13 日测试时仍有漏洞，报告 12 月 14 日提交，等待回复；Positron 2026.11.1-4 在 11 月 30 日测试时仍有漏洞，厂商已确认收到；亚马逊 Kiro 1.7.25 已包含修复组件，但 Pluto 还没有实测确认。Pluto 称已发现可用的攻击验证代码，认为被实际利用的可能性上升，但没有给出真实受害案例。",
+      "meaning": "「我只是打开看看」在修复前等于运行。个人先把编辑器升到最新版，再看更新说明里有没有提到这个漏洞；不认识的仓库用浏览器或一次性虚拟机看。公司要盘点员工在用哪些 AI 编辑器、什么版本。Pluto 自己卖这类盘点产品，测试日期也早于发文，具体版本是否已修以各厂商公告为准。",
+      "credibility": "报道",
+      "sources": [
+        {
+          "name": "Pluto Security：Cursor and All Major AI IDEs Are Vulnerable to Zero-Click RCE（12 月 21 日）",
+          "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+        },
+        {
+          "name": "美国国家漏洞库 CVE-2026-70094",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-70094"
+        }
+      ],
+      "image": "img/2026-12-22/ide.jpg",
+      "image_credit": "Pluto Security 图表：各编辑器底层落后 VS Code 1.151 的版本数（截至 12 月 17 日；落后版本数不等于是否已修复此漏洞）"
+    },
+    {
+      "title": "Kimi 发布 K3.2 Flash：主打快和便宜，今天起在 Kimi 应用和 Kimi Code 里能用，API 和权重还要等几周",
+      "brief": "日常整理文档、提取信息、跑浏览器重复操作的可以先试；难题官方仍建议用 K3.1 Pro。",
+      "what": "月之暗面 12 月 21 日发布 Kimi K3.2 Flash，这是 Kimi 的第一款 Flash 模型，上下文 100 万 token，能直接看图片和视频。当天起在 Kimi 网页、手机应用、Kimi Work 和 Kimi Code 上线，最长 12 小时内覆盖所有用户；Kimi Code 里用 /model 命令切换。API 和开放权重都要等「未来几周」，已公布的 API 价格是每百万 token 输入 0.30 美元、输出 1.20 美元，缓存命中的输入 0.006 美元。官方测评中，Terminal-Bench 4.1 得 60.6，略低于 DeepSeek-V4.1-Flash-1214 的 61.1；FrontierSWE v2 得 46.2，高于后者的 39.7，低于 Claude Opus 5.5 的 62.3。官方直说它在难任务上不如 K3.1 Pro，与其他前沿模型也有差距，还列出三个已知毛病：话多、最高思考档容易想太久、偶尔会去翻任务范围以外的文件。官方称它已适配华为昇腾 950DT、平头哥真武 M890 等芯片。",
+      "meaning": "适合量大、要快的活：批量处理文档、分类、提取信息，或给 K3.1 Pro 当干活的子智能体。日常用 Low 或 High 档，提示词里写清要多长。让它动本地文件时，先限定目录并保留人工批准。想接 API 或自己部署的，现在还不能定方案，等正式开放再测。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Kimi 官方博客：Meet Kimi K3.2 Flash（12 月 21 日）",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        }
+      ],
+      "image": "img/2026-12-22/kimi.jpg",
+      "image_credit": "Kimi 官方测评表（节选编程部分；标 Internal 的为 Kimi 内部测试）"
+    },
+    {
+      "title": "OpenAI 推出 Voyager 计划，首款模型 GPT-Ada 只给选中的伙伴：约 70 个智能体两天写出一个 JavaScript 引擎",
+      "brief": "普通用户现在用不到；企业有明确的硬任务可以申请，GitHub Copilot 也只对少数商业客户小范围预览。",
+      "what": "OpenAI 12 月 21 日公布 Voyager 计划，向选中的企业和研究机构提前提供新模型，并一起做项目。首款模型是 GPT-Ada，伙伴可以在 Codex、API 和合作平台里使用，按具体用途批准；页面展示了 AMD、Shopify、Epic Games 等的评价。官方例子：一名工程师用 88 条消息、约 2130 个英文词给出要求，同时约 70 个 GPT-Ada 智能体在两天里写出一个 JavaScript 引擎，通过了 98% 以上选定的一致性测试，全部代码和测试超过 37.5 万行，平均动用约 270 个 CPU、1TiB 以上内存；引擎已在 OpenAI 内部使用，正在为上生产做准备。芯片设计方面，让它从零设计 64 位 RISC-V 处理器核，合格设计的估算吞吐量平均是参考核的 5 倍，这是仿真和设计工具估算，不是流片实测。同一天 GitHub 宣布 GPT-Ada 在 Copilot 里进入私有预览，仅限部分 Business 和 Enterprise 客户。OpenAI 说计划把其中许多能力带到公开模型，没有给时间，页面也没有公布价格。",
+      "meaning": "它说明多智能体长任务能做到的规模又大了一截，但前提是要求写得清楚、测试先准备好、算力充足。个人和多数公司不用等它，现有模型照常用；想提前练手的，可以先把自己项目的验收测试补齐，这是让智能体独立干活的基础。例子都由 OpenAI 自己挑选公布，外部还无法复现。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "OpenAI 官方公告：Introducing OpenAI Voyager（12 月 21 日）",
+          "url": "https://openai.com/index/voyager"
+        },
+        {
+          "name": "GitHub 更新日志：GPT-Ada private preview（12 月 21 日）",
+          "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+        }
+      ],
+      "image": "",
+      "image_credit": ""
+    },
+    {
+      "title": "谷歌编程智能体 Antigravity 上了手机：不带电脑也能派活、看代码改动、批准命令",
+      "brief": "经常让智能体跑长任务的开发者，出门时能用手机盯进度；企业版 Gemini Enterprise 账号暂时不能用。",
+      "what": "谷歌 12 月 21 日发布 Antigravity 的安卓和 iOS 应用。手机上可以直接给远程智能体派活，任务跑在谷歌管理的隔离环境里，电脑关着也能继续；也可以通过加密连接配对电脑上的 Antigravity 桌面版或命令行，支持 macOS、Windows、Linux。首页列出哪些任务在等你、哪些在跑、哪些已完成，只有智能体卡住或完成时才推送通知。手机上能看逐行代码差异和测试结果，批准或拒绝终端命令，在计划上写批注，也能连接 GitHub 仓库。个人谷歌账号和符合条件的 Workspace 账号可以登录，Gemini Enterprise 账号不行。凡是支持 Antigravity 的地区都能用，但欧洲经济区、英国和瑞士除外。",
+      "meaning": "等智能体跑完再回电脑前看，这段空等可以省掉。但手机屏幕小，容易顺手点「允许」：删除文件、部署、动密钥这类命令，建议留到电脑上看清再批，授权时选「只允许一次」，少用「始终允许」。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Google Antigravity 官方博客：Antigravity Mobile（12 月 21 日）",
+          "url": "https://antigravity.google/blog/antigravity-mobile"
+        }
+      ],
+      "image": "img/2026-12-22/antigravity.jpg",
+      "image_credit": "Google Antigravity 官方博客界面图（左为待处理任务列表，右为批准写文件操作）"
+    }
+  ]
+}
