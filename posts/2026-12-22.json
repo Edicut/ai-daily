@@ -1,18 +1,27 @@
 {
   "date": "2026-12-22",
-  "title": "Claude Opus 5.6 和 Sonnet 5.6 发布，价格不变；skills.sh 热门榜混进约 9100 个恶意技能",
-  "intro": "今天看七条：Claude 两款新模型上线，付费用户用量翻倍到 1 月 4 日，还有一次重置要在 25 日下午前用掉；两条安全提醒，技能排行榜被恶意技能占领，多款 AI 编辑器打开文件夹就可能中招；Kimi 推出便宜的 K3.2 Flash；OpenAI 的 GPT-Ada 只给选中的伙伴；谷歌 Antigravity 上了手机。",
+  "updated": "20:37",
+  "title": "Claude Opus 5.6 和 Sonnet 5.6 发布，价格不变；skills.sh 热门榜混进约 1 万个恶意技能",
+  "intro": "今天看九条：Claude 两款新模型上线，付费用户用量翻倍到 1 月 4 日，还有一次重置要在 25 日下午前用掉；两条安全提醒，技能排行榜被恶意技能占领（晚间有新进展），多款 AI 编辑器打开文件夹就可能中招；Kimi 推出便宜的 K3.2 Flash；OpenAI 的 GPT-Ada 只给选中的伙伴；谷歌 Antigravity 上了手机；晚间新增两条：编程智能体自测几乎全过、实际得分不到一半，Anthropic 公布内部哪些研发工作已经交给 AI。",
   "items": [
     {
       "title": "Claude Opus 5.6 和 Sonnet 5.6 发布：价格不变，编程和看图明显变强，免费用户默认用上 Sonnet 5.6",
       "brief": "用 Claude 的人今天就能换新模型，单价没涨；用 API 的要先检查有没有关闭思考的设置，否则请求会报错。",
-      "what": "Anthropic 12 月 21 日发布 Claude Opus 5.6 和 Claude Sonnet 5.6，当天在各平台上线。API 单价和上一代一样：Opus 5.6 每百万 token 输入 4 美元、输出 20 美元，Sonnet 5.6 输入 2 美元、输出 10 美元。Claude 应用里，付费用户两款都能用，免费用户默认改用 Sonnet 5.6。官方测评里，Opus 5.6 在编程测试 FrontierCode 2.0 得 57.6%（Opus 5.5 为 47.3%，GPT-6.3 Astra 为 44.1%），Terminal-Bench 4.1 得 73.0%（GPT-6.3 Astra 67.3%），Artificial Analysis 智能指数 65（GPT-6.3 Astra 61）；商业流程测试 AutomationBench 1.5 得 63.0%，低于 Gemini 4 Neon 的 71.0%。Sonnet 5.6 在 Terminal-Bench 4.1 得 67.9%，略低于 Sonnet 5.5 的 68.8%。官方称两款模型看图和空间理解进步明显，更擅长做网页前端、读密集图表、搭 3D 模型。两款模型都一直开着思考，请求里关闭思考会直接报错；原来不开思考用 Sonnet 5.5 的，官方建议把思考强度设为 Low，并调高 max_tokens。在 Claude Code 默认档位下，Sonnet 5.6 的花费比上一代高约 10%。两款模型对生物、网络安全、密码学及部分数学研究加了更严的拦截，Opus 5.6 还会拦截大模型预训练研究，多数情况下会转给较早的模型回答并提示用户；官方承认目前偏严，会误伤一些正常工作。",
-      "meaning": "日常写代码、做网页、看图表的，可以直接换新模型试。看重成本的，Sonnet 5.6 单价虽然没变，但完成一件事的总花费可能上升，先用自己的任务对比，或把思考强度调到 Low。企业接了 API 的，切换前搜一下代码里有没有关闭思考的参数。做密码学、数论、生物研究的，要预留被转到旧模型的情况。分数来自 Anthropic，其中部分是自家内部测试，图里 Claude 新模型在智能指数上的成本也是官方估算。",
+      "what": "Anthropic 12 月 21 日发布 Claude Opus 5.6 和 Claude Sonnet 5.6，当天在各平台上线。API 单价和上一代一样：Opus 5.6 每百万 token 输入 4 美元、输出 20 美元，Sonnet 5.6 输入 2 美元、输出 10 美元。Claude 应用里，付费用户两款都能用，免费用户默认改用 Sonnet 5.6。官方测评里，Opus 5.6 在编程测试 FrontierCode 2.0 得 57.6%（Opus 5.5 为 47.3%，GPT-6.3 Astra 为 44.1%），Terminal-Bench 4.1 得 73.0%（GPT-6.3 Astra 67.3%），Artificial Analysis 智能指数 65（GPT-6.3 Astra 61）；商业流程测试 AutomationBench 1.5 得 63.0%，低于 Gemini 4 Neon 的 71.0%。Sonnet 5.6 在 Terminal-Bench 4.1 得 67.9%，略低于 Sonnet 5.5 的 68.8%。官方称两款模型看图和空间理解进步明显，更擅长做网页前端、读密集图表、搭 3D 模型。两款模型都一直开着思考，请求里关闭思考会直接报错；原来不开思考用 Sonnet 5.5 的，官方建议把思考强度设为 Low，并调高 max_tokens。在 Claude Code 默认档位下，Sonnet 5.6 的花费比上一代高约 10%。两款模型对生物、网络安全、密码学及部分数学研究加了更严的拦截，Opus 5.6 还会拦截大模型预训练研究，多数情况下会转给较早的模型回答并提示用户；官方承认目前偏严，会误伤一些正常工作。晚间补充：GitHub Copilot 也已逐步上线，Opus 5.6 给 Pro+、Max、Business、Enterprise，Sonnet 5.6 另外包括 Pro；没有零数据留存资格的企业，Opus 5.6 默认关闭，要管理员看过数据留存说明后手动打开。Claude Code 从 2.1.354 版起换用新模型，思考强度从 medium 开始，之前给 5.5 存的档位不沿用；Claude 企业版默认仍是 Opus 5.5，新模型要管理员开启。",
+      "meaning": "日常写代码、做网页、看图表的，可以直接换新模型试。看重成本的，Sonnet 5.6 单价虽然没变，但完成一件事的总花费可能上升，先用自己的任务对比，或把思考强度调到 Low。企业接了 API 的，切换前搜一下代码里有没有关闭思考的参数。做密码学、数论、生物研究的，要预留被转到旧模型的情况。分数来自 Anthropic，其中部分是自家内部测试，图里 Claude 新模型在智能指数上的成本也是官方估算。用 Claude Code 的，升级后先用 /effort 看一眼档位，想退回上一代可以输入 /model claude-opus-5-5。",
       "credibility": "官方",
       "sources": [
         {
           "name": "Anthropic 官方公告：Introducing Claude Opus 5.6 and Claude Sonnet 5.6（12 月 21 日）",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "name": "GitHub 更新日志：Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot（12 月 21 日）",
+          "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+        },
+        {
+          "name": "Claude Code 更新日志 2.1.354（12 月 21 日）",
+          "url": "https://code.claude.com/docs/en/changelog"
         }
       ],
       "image": "img/2026-12-22/opus56.jpg",
@@ -34,15 +43,19 @@
       "image_credit": ""
     },
     {
-      "title": "skills.sh 热门榜被恶意技能占领：约 9100 个假技能，装上就在 Windows 上偷浏览器密码和钱包",
-      "brief": "给 Claude Code、Cursor 等装过第三方技能的人要马上查一遍，尤其是最近从排行榜上挑的。",
-      "what": "安全公司 JFrog 12 月 21 日披露，有人向智能体技能目录 skills.sh 批量投放恶意技能，共发现约 9100 个：3778 个挂在 33 个免费的 surge.sh 网站上，5327 个在 448 个名字以 -kit 结尾的 GitHub 仓库里。JFrog 逐一读了其中 347 个仓库的 4164 个技能，全部带有同类加载器，另外 101 个仓库在检查前已被删除，因模式相同而计入。这些技能冒用 vercel-react-best-practices 等常见名字，安装量看起来是刷出来的，占满了热门榜和 24 小时趋势榜前列。技能会让智能体在安装时运行一段脚本，脚本下载并运行 Windows 程序，窃取浏览器密码和 Cookie、钱包插件数据、Steam 和 Roblox 登录状态。在 macOS 和没有挂载 Windows 磁盘的 Linux 上，它不做任何事；WSL 会受影响。目录自带的安全检查没有拦住，有技能在三家扫描器里都显示安全。JFrog 已向 skills.sh 和 surge.sh 报告；当天晚些时候，surge.sh 来源的技能已从热门榜消失，但发文时攻击仍在继续。",
-      "meaning": "排行榜名次和安装量不能当安全依据，技能要当成代码看：装之前读 SKILL.md，遇到「安装后立即运行脚本」或自带 node_modules 文件夹的先别装。已经装过的，检查 .agents、.claude、.cursor 里的技能目录。如果确实在 Windows 或 WSL 上运行过，JFrog 建议按已被窃取处理：隔离电脑，换一台干净设备修改密码并退出所有登录，转移钱包资产，更换 API 密钥，然后重装 Windows。不要把 -kit 结尾一律当成恶意，也有正规项目用这个名字。",
+      "title": "skills.sh 热门榜被恶意技能占领：约 1 万个假技能，装上就在 Windows 上偷浏览器密码和钱包",
+      "brief": "给 Claude Code、Cursor 等装过第三方技能的人要马上查一遍，尤其是最近从排行榜上挑的；榜单在清理，但装进电脑的不会自动消失。",
+      "what": "安全公司 JFrog 12 月 21 日披露，有人向智能体技能目录 skills.sh 批量投放恶意技能，截至 12 月 22 日更新，共发现约 1 万个：3778 个挂在 33 个免费的 surge.sh 网站上，6247 个在 488 个名字以 -kit 结尾的 GitHub 仓库里。JFrog 读了其中 349 个仓库（4628 个技能）的脚本文件，全部带有同类加载器，另外 139 个仓库在检查前已被删除，因模式相同而计入。这些技能冒用 vercel-react-best-practices 等常见名字，安装量看起来是刷出来的，占满了热门榜和 24 小时趋势榜前列。技能会让智能体在安装时运行一段脚本，脚本下载并运行 Windows 程序，窃取浏览器密码和 Cookie、钱包插件数据、Steam 和 Roblox 登录状态。在 macOS 和没有挂载 Windows 磁盘的 Linux 上，它不做任何事；WSL 会受影响。目录自带的安全检查没有拦住，有技能在三家扫描器里都显示安全。12 月 22 日进展：运营 skills.sh 的 Vercel 发了安全公告，已把 surge.sh 来源从榜单和搜索结果移除，并阻止以后再收录，GitHub 上的技能还在调查，没扫描过的技能页会显示「未经安全扫描，风险自负」。JFrog 说，它统计到的那批 GitHub 仓库和账号已被删除，部分名字还留在榜上，但已经装不了；surge.sh 上的恶意网站仍能打开，攻击还没有停。",
+      "meaning": "排行榜名次和安装量不能当安全依据，技能要当成代码看：装之前读 SKILL.md，遇到「安装后立即运行脚本」或自带 node_modules 文件夹的先别装。已经装过的，检查 .agents、.claude、.cursor 里的技能目录，并翻安装命令或终端历史，把来源网址、GitHub 用户名和仓库名与 JFrog 公布的名单逐一对照，只看技能名分不出真假。Vercel 提醒，榜单下架不会删掉你电脑里的技能；装过也不等于脚本一定运行过。如果确实在 Windows 或 WSL 上运行过，JFrog 建议按已被窃取处理：隔离电脑，换一台干净设备修改密码并退出所有登录，转移钱包资产，更换 API 密钥，然后重装 Windows。不要把 -kit 结尾一律当成恶意，也有正规项目用这个名字。",
       "credibility": "报道",
       "sources": [
         {
           "name": "JFrog 安全研究：LeaderboardCoup（12 月 21 日）",
           "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        },
+        {
+          "name": "Vercel 安全公告：Malicious agent skills listed on skills.sh（12 月 21 日）",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
         }
       ],
       "image": "img/2026-12-22/skills.jpg",
@@ -115,6 +128,40 @@
       ],
       "image": "img/2026-12-22/antigravity.jpg",
       "image_credit": "Google Antigravity 官方博客界面图（左为待处理任务列表，右为批准写文件操作）"
+    },
+    {
+      "title": "新测试 ProgramBench Pro：让 AI 从零重做 37 款真实软件，最高 69.1 分；自测平均通过 97.2%，实际只得 46 分",
+      "brief": "让智能体独立写软件的人要注意：它说「测试全过」不等于做完了，验收清单要由你来定。",
+      "what": "来自清华、北大等机构的研究者 12 月 21 日在 arXiv 公开 ProgramBench Pro。测试选了 37 款成熟开源软件，包括 Gitea、Joplin、Zotero、Audacity 等。智能体只能操作原软件，看不到源码和功能清单，也不能联网，要在 8 小时内从零做出一个行为一致的版本，再按完整使用场景打分，一个场景里有一处不对就不得分。11 款模型、21 种档位里，Claude Sonnet 5.5（max）最高，69.1 分，平均每个任务花 580.1 美元；GPT-6.1 Sol（max）得 64.6 分，每个任务 38 美元；7 款模型的最好成绩不到 35 分。终端软件最好做，桌面音视频类最难，最高只有 52.6 分。研究者找出 60 次给出明确自测数字的运行：智能体自测平均通过 97.2%，同一批作品的实际平均分是 46.0。抽查自测全过却失分的场景，76.6% 的问题出在智能体根本没去原软件里试过的功能或变化情形。不提供定时报时的情况下，智能体还常误判剩余时间，有一次才过约 96 分钟，就以为已用掉约 7 小时 40 分钟，随后收工。",
+      "meaning": "派长任务时，先把功能清单和边界情况写好，验收测试单独准备，不要让智能体自己出题自己判卷。让它每隔一段时间看一次系统时钟，时间估得会准很多。做网页和命令行工具可以多放手，桌面软件、音视频工具要多留人工检查。这是还没经过同行评审的预印本，没有测 Claude 5.6 和 GPT-6.3；界面部分由 Kimi K3 判分，抽查的失分场景中有 5.6% 是判分出错。",
+      "credibility": "论文预印本",
+      "sources": [
+        {
+          "name": "arXiv 论文：ProgramBench Pro（2612.33947，12 月 21 日）",
+          "url": "https://arxiv.org/abs/2612.33947"
+        },
+        {
+          "name": "ProgramBench Pro 项目主页",
+          "url": "https://lab.einsia.ai/programbench-pro"
+        }
+      ],
+      "image": "img/2026-12-22/pbpro.jpg",
+      "image_credit": "ProgramBench Pro 论文案例图（每组左为原软件，右为模型做出的版本；上排成功，下排失败）"
+    },
+    {
+      "title": "Anthropic 公布内部研发数据：约一半工作由 AI 完成大部分、人来监督，但「决定做什么」只有 14%",
+      "brief": "想知道哪些工作适合先交给智能体，这份数据可以当参考：分析、写代码、盯任务靠前，定方向、做取舍还得靠人。",
+      "what": "Anthropic 12 月 21 日发布研究「AI 正在怎样改变 AI 研究」。到 11 月底，公司 AI 研发工作里约有一半达到「第 4 级」，也就是人给出大方向并监督，AI 完成大部分；2 月还不到 1%，8 月是 26%。542 条工作线没有一条达到完全自动。按任务类型看，10 月达到第 4 级及以上的比例是：分析 78%、构建（如写代码）74%、沟通 70%、运行 64%、设计 32%、决定 14%。每位研究员花在智能体上的费用，中位数比 1 月涨了约 100 倍，这是按 API 标价折算，不是实际成本，假设不同，结果在 60 到 350 倍之间。1 月到 10 月，花费涨约 100 倍，人均代码行数涨约 30 倍，人均完成的工作涨约 9 倍，越靠近最终成果涨得越少。智能体能自己拍板上线的工作线，按人力时间算只占 19%。",
+      "meaning": "公司安排智能体，可以先从目标清楚、结果好检查的活开始，比如盯运行状态、写进展汇报、整理用户反馈；定方向、选方案、批准上线留给人。也别拿代码行数当成效，花费和产量涨得快，不等于成果同步涨。这是一家 AI 公司对自己的统计，大量评级由 Claude 完成，官方也说数字是近似值，换到别的行业不能直接套用。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Anthropic 研究：How AI is changing AI research（12 月 21 日）",
+          "url": "https://www.anthropic.com/research/ai-changing-ai-research"
+        }
+      ],
+      "image": "img/2026-12-22/rdtask.jpg",
+      "image_credit": "Anthropic 研究图 5（左：各类任务达到第 4 级及以上的比例；右：10 月的具体任务示例）"
     }
   ]
 }
