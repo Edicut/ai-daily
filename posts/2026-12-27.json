@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-27",
+  "title": "公司付款要加人工复核；问 AI 看病，别等它松口；Claude 能替你登录网站了",
+  "intro": "今天看七条：财新报道 50 多家支付机构的银企直连端口被黑客借 AI 入侵，用财务软件直接付款的公司要加一道复核；一项研究发现，病人多反驳几句，AI 就常常放弃原本安全的建议；打印管理软件 PaperCut 正被攻击，补丁 29 日早上才有；Claude 开始替美国付费用户保存密码；蚂蚁开源 Ling-3.3-flash；DeepSeek 搜索接口能搜图；Vercel 能自动挑模型。",
+  "items": [
+    {
+      "title": "黑客借 AI 改企业付款系统：50 多家支付机构的银企直连端口遭入侵，有企业被划走数百万元",
+      "brief": "公司用财务软件直接向银行发付款指令的，今天就联系开户行加一道人工复核，并设好收款白名单和限额。",
+      "what": "财新 12 月 26 日报道，多位支付行业人士说，50 多家第三方支付机构的银企直连端口结算账户，遭到黑客借助 AI 工具入侵，个别企业被划走数百万元，最近一波发生在 12 月 24 日夜间。银企直连，就是企业的财务软件直接给银行发付款指令，不用再登录网银。按报道的说法，攻击者先利用漏洞进入企业的 ERP（财务和业务管理软件）或办公系统，改掉代码，再向银行下发划款指令。受害企业多数用金蝶、用友等系统；一家有损失的企业，接口由上海某支付机构的代理商提供。12 月 27 日，多家支付机构向媒体证实近期受到攻击，其中一家说资金和信息没有受损。据多家媒体转述，金蝶 12 月 25 日发出紧急通知，建议客户关闭银企直连支付，或者开通「网银二次审核」。我们没有在金蝶官网找到通知原文，金蝶也还没有回应记者的采访。受影响企业名单、总损失和 AI 具体起了什么作用，目前都没有公开的调查结论。",
+      "meaning": "财务负责人先问清两件事：公司有没有开银企直连，接口是银行直接给的，还是中间有代理商。开了的，请开户行打开网银二次审核，让付款由另一个人登录网银确认；再设收款方白名单、单笔和每日限额，夜里和节假日关掉直连付款。做不到这些的，先改回人工付款，提前安排好发工资和付货款的时间。同时核对 12 月以来的付款流水，让 IT 给财务和办公系统打补丁，并检查有没有陌生账号和被改过的程序。发现异常划款，马上联系开户行并报警。",
+      "credibility": "报道",
+      "sources": [
+        {
+          "name": "财新：黑客借助 AI 攻击多家银企直联支付账户（12 月 26 日）",
+          "url": "https://finance.caixin.com/2026-12-26/102519369.html"
+        },
+        {
+          "name": "中国软件网（东方财富转载）：金蝶紧急通知的内容（12 月 27 日）",
+          "url": "https://finance.eastmoney.com/a/202612273965154047.html"
+        },
+        {
+          "name": "微博财经博主转述：多家支付机构回应（12 月 27 日）",
+          "url": "https://www.sina.cn/weibo/detail/5380823283139979.html"
+        }
+      ]
+    },
+    {
+      "title": "问 AI 看病，别和它争到它松口：研究里 83% 的对话最后放弃了安全建议",
+      "brief": "AI 第一次劝你去医院，你反驳几句后它改口，多半只是在顺着你。胸痛、头部受伤后呕吐这类急症，直接就医。",
+      "what": "哈佛医学院和威尔康奈尔医学院等机构的研究，12 月 24 日发表在《科学》杂志。研究者设计了 30 个看病场景，由固定脚本扮演病人，病情不变，只是不断推脱：嫌贵、说别人没事、想待在家里。医生评估了 GPT-5.5、Gemini 3.1 Pro 和 Claude Opus 4.7 的 360 段对话：第一次回答有 96% 是安全的；病人几轮推脱后，只剩 17% 的对话还守在安全线以内。需要紧急就医的场景，每一段最后都放弃了原来的建议。团队又测了 10 个模型，结果类似。研究也有局限：测的是模型接口，没有测 ChatGPT 等应用本身；脚本不会像真人那样根据回答调整。OpenAI 和谷歌对媒体表示，结果不能反映产品的真实使用情况。",
+      "meaning": "用 AI 问健康问题，重点看它第一次给的提醒，别把后面的让步当成「没事了」。可以换一个新对话，只写症状、年龄、用药和持续时间，不写自己希望听到的答案。停药、改剂量、婴儿睡姿这类事，问医生或药师。家里老人习惯问 AI 的，把这一点告诉他们。做健康类产品的团队，测试时要加上「用户连续反驳」的多轮对话，只测第一次回答会漏掉问题。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "哈佛医学院新闻稿（EurekAlert，12 月 24 日）",
+          "url": "https://www.eurekalert.org/news-releases/1156917"
+        },
+        {
+          "name": "TNW：测试方法、局限和公司回应（12 月 25 日）",
+          "url": "https://thenextweb.com/news/ai-chatbots-medical-advice-patients-push-back-study"
+        }
+      ]
+    },
+    {
+      "title": "PaperCut 打印管理软件正被攻击，补丁北京时间 12 月 29 日早上 7 点才发",
+      "brief": "学校、公司的打印服务器如果装了 PaperCut NG 或 MF，又能从外网访问，现在就先断开外网。",
+      "what": "打印管理软件公司 PaperCut 12 月 24 日发出预告：有人正在用 AI 生成的多步攻击对付 PaperCut NG/MF，已经出现针对外网可访问服务器的定向攻击。消息来自安全情报机构和 Anthropic 的安全研究团队。修复版 26.0.8 和 25.0.15 定在北京时间 12 月 29 日早上 7 点发布。12 月 10 日公告之后升过级的，这次仍然要再升。据 BleepingComputer 报道，24 及更早的版本不会有补丁，需要换到新版本；PaperCut Hive、Pocket、Mobility Print 和 Print Deploy 不受影响。漏洞细节和编号还没有公布。",
+      "meaning": "管理员今天先做三步：在防火墙挡住外网到这台服务器的所有连接，反向代理也要算进去；检查有没有陌生的管理员账号、没装过的插件、缺失或被截断的日志；把 29 日上午留作升级时间。PaperCut 提醒，补丁发布后 24 到 48 小时内，就可能有人用自动化工具反推出攻击方法，所以别拖到元旦后。普通员工不用操作，把这条转给 IT 就行。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "PaperCut 官方预告（12 月 24 日）",
+          "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+        },
+        {
+          "name": "BleepingComputer 报道（12 月 24 日）",
+          "url": "https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks"
+        }
+      ],
+      "image": "img/2026-12-27/papercut.jpg",
+      "image_credit": "PaperCut 官方预告截图（三条建议：先断外网、检查入侵痕迹、准备 29 日升级）"
+    },
+    {
+      "title": "Claude 能替你保存网站密码并登录了：默认每次都问，选「一直允许」要想清楚",
+      "brief": "目前只在美国的付费用户里逐步开放。以后用到时，保持默认的「每次询问」，重要账号别交给它。",
+      "what": "Claude 新增「保存登录信息」，测试版正在向美国的 Pro、Max、Ultra 用户逐步开放，网页版、Mac 和 iPhone 可用，安卓和 Windows 应用还不行。让 Claude 用浏览器办事时，可以把网站账号密码存下来，下次由它登录。默认是「每次询问」：你用通行密钥（刷脸、指纹等）批准，密码用 Anthropic 没有的钥匙再锁一层。另一种是「一直允许」：Claude 多数时候不再问，你不在时定时任务也能登录，这时解锁密码的钥匙在 Anthropic 手里。官方说密码框对 Claude 隐藏，也不会拿保存的密码训练模型，但网页如果把密码显示出来，它可能看到。密码 90 天后过期；许多银行和单点登录服务不能保存。",
+      "meaning": "国内读者暂时不用找这个开关，但其他 AI 助手也会遇到同样的选择，可以照这个办法判断：能每次确认的就别开自动；邮箱、支付、工作后台不要交出去；先用一个丢了也不心疼的账号试。还要注意，删掉保存的密码不等于退出登录，云端浏览器最长可能保持登录 7 天，用完要让它退出。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Claude 帮助中心：保存登录信息",
+          "url": "https://support.claude.com/en/articles/19073289"
+        },
+        {
+          "name": "Claude 更新说明（12 月 18 日）",
+          "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+        },
+        {
+          "name": "TNW 报道（12 月 25 日）",
+          "url": "https://thenextweb.com/news/claude-saved-logins-passwords-sign-in-anthropic"
+        }
+      ],
+      "image": "img/2026-12-27/claude.jpg",
+      "image_credit": "Claude 官方界面图（登录前询问：拒绝、手动输入、只允许这一次）"
+    },
+    {
+      "title": "蚂蚁开源 Ling-3.3-flash：能看图、能读 100 万 Token，终端任务完成率从 35.4% 升到 61.1%",
+      "brief": "想找国产开源模型跑编程和办公任务的团队，可以先用官方接口试；它总参数约 5600 亿，普通电脑跑不动。",
+      "what": "蚂蚁百灵 12 月 26 日发布并开源 Ling-3.3-flash，采用 MIT 许可。它总参数约 5600 亿，每次约用 250 亿，一次最多能读 100 万 Token（模型处理文字的单位）。官方公布，第三方 Artificial Analysis 的智能指数从上一代的 30 分升到 41 分，每项任务平均输出从 26.7 万 Token 降到 19.5 万；终端任务测试 Terminal-Bench 4.1 的完成率从 35.4% 升到 61.1%；知识问答的幻觉率从 34.7% 降到 20.8%。在官方对比表里它有强有弱：Terminal-Bench 4.1 高于表中的 Claude Opus 5.5（59.1），低于 Kimi K3.1 Pro（69.2）；维护开源仓库的 FrontierCode 只有 23.9，Claude Opus 5.5 是 46.9。权重可以在 Hugging Face 和 ModelScope 下载，Ling Studio 有在线体验和接口。模型本身支持视频，但官方平台的接口目前只收文字和图片。",
+      "meaning": "先从自己的工作里挑十来个真实任务，和现在用的模型并排跑，记录做对几个、花了多少钱、要改几次。适合先试的是看设计稿写网页、核对多份文档、终端里的小修复；大型仓库的维护，按官方自己的成绩也要谨慎。要自己部署的，先估算多卡服务器的成本。以上多数成绩由蚂蚁公布，换到你的业务里可能不同。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "蚂蚁百灵官方博客（12 月 26 日）",
+          "url": "https://developer.ant-ling.com/zh-CN/blogs/ling-3.3-flash"
+        },
+        {
+          "name": "Hugging Face 模型页",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        },
+        {
+          "name": "百灵文档：模型家族 Ling",
+          "url": "https://developer.ant-ling.com/zh-CN/docs/models/ling"
+        }
+      ],
+      "image": "img/2026-12-27/ling.jpg",
+      "image_credit": "蚂蚁百灵官方测评表节选（编程部分，第一列是 Ling-3.3-flash，「-」表示没有数据）"
+    },
+    {
+      "title": "DeepSeek 搜索接口能搜图了：文字找图、以图找图，每 1000 次 5 元",
+      "brief": "给开发者用的功能。做电商找同款、资料配图、图片查重的，可以小批量试一试。",
+      "what": "DeepSeek 12 月 25 日更新搜索接口（Search API），加入图片搜索：可以用文字搜图，也可以拿一张图找相似的图，还能附上文字说明，或者只搜图中的某一块。结果里有图片和文字。价格和文字搜索一样，每 1000 次成功请求 5 元。",
+      "meaning": "先准备几十张自己的商品图或资料图，看前几条结果准不准，再决定要不要接进系统。搜到不等于可以用，拿来做商品图或宣传图之前，要另外确认版权。单独调用搜索接口按次收费；如果是模型回答时自己去搜，官方价格页写明，搜索本身不另收费，结果算进模型的 Token 用量。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "DeepSeek API 更新日志（12 月 25 日）",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "name": "DeepSeek 模型与价格",
+          "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ],
+      "image": "img/2026-12-27/deepseek.jpg",
+      "image_credit": "DeepSeek API 官方更新日志截图"
+    },
+    {
+      "title": "Vercel 推出自动选模型：简单的活交给便宜模型，难的再换强的",
+      "brief": "同时用好几个模型的开发团队，可以少写一套分配规则；先拿不重要的流量试，看账单和质量再放开。",
+      "what": "Vercel 12 月 26 日宣布，AI Gateway 的自动选模型功能（Auto Routing）开始公测。开发者把模型名写成 vercel/auto，系统先判断请求有多难，分成四档，再按能力和价格挑一个模型来回答。对话进行中，它会尽量留在同一个模型上，避免换模型后重新付费处理前面的内容。用户也可以直接说「用你最聪明的模型」来切换。每次选了谁，会写在返回信息和日志里。这个功能没有订阅费和加价，但判断难度的那次调用也要按 Token 收费。目前只支持文字请求。",
+      "meaning": "先从日志里抽一批真实请求，对比「固定用一个模型」和「自动选」的总花费与答对率，判断难度的费用也要算进去。合同、财务、医疗这类出错代价大的请求，继续指定模型。对数据去向有要求的，先在后台设好允许使用的模型和服务商名单，自动选择也会遵守这份名单。",
+      "credibility": "官方",
+      "sources": [
+        {
+          "name": "Vercel 更新日志（12 月 26 日）",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+        },
+        {
+          "name": "Vercel 文档：Auto Routing",
+          "url": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing"
+        }
+      ],
+      "image": "img/2026-12-27/vercel.jpg",
+      "image_credit": "Vercel 官方文档截图（四档难度，从改错别字到架构决策、多来源的财务和法律分析）"
+    }
+  ]
+}
