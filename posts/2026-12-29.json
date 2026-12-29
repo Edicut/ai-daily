@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
- "title": "手机上就能让 Codex 做 iPhone 应用；PaperCut 补丁已发，尽快装",
- "intro": "今天看六条：Codex Cloud 能边聊边预览 iPhone 应用，不用装 Xcode，但还装不到手机上；PaperCut 打印软件的补丁今早发布，管理员要尽快升级；字节 UI-TARS 自带的几个工具服务有满分漏洞，更新也修不好，要改启动方式；Claude 桌面版新版删掉了设备检查模块；蚂蚁数科开源一个 8 亿参数的文档识别模型，能把扫描件转成表格和文字；Sand.ai 放出 MAGI-2 视频模型的权重，商用要先拿授权。",
+ "title": "手机上就能让 Codex 做 iPhone 应用；Claude 设备检查有了官方说明；PaperCut 尽快打补丁",
+ "intro": "今天看九条：Codex Cloud 能边聊边预览 iPhone 应用，不用装 Xcode，但还装不到手机上；PaperCut 打印软件的补丁今早发布，管理员要尽快升级；字节 UI-TARS 自带的几个工具服务有满分漏洞，更新也修不好，要改启动方式；Claude 桌面版的设备检查有了官方说明，数据正在删除；蚂蚁数科开源一个 8 亿参数的文档识别模型；Sand.ai 放出 MAGI-2 视频模型的权重，商用要先拿授权。晚间新增三条：Meta 开源的 Stem Fission 能把一首歌拆成人声、鼓、贝斯和其他乐器；蚂蚁开源能随时打断的语音模型 LLaDA3.0-Live；Python 库 AdalFlow 有九个版本被投毒，卸载也清不干净。",
  "items": [
   {
    "title": "手机上打字就能做 iPhone 应用：Codex Cloud 加了实时预览，不用装 Xcode，但还不能装到手机上",
@@ -69,23 +69,23 @@
    "image_credit": "Pluto Security 报告原图（橙色是对所有网络开放：GitHub 7 月已改，npm 上的安装包至今没改）"
   },
   {
-   "title": "Claude 桌面版新版删掉了设备检查模块，还有人做了自查脚本",
-   "brief": "把桌面版更新到 20.3155.2 就行。想知道自己被查过没有，可以跑脚本，但查不到痕迹也不能证明没查过。",
-   "what": "昨天写过，Claude 桌面版里有一个叫 umber-finch 的设备检查模块，员工说是找批量养号和转卖账号的测试，已经关掉。12 月 28 日，最早公开此事的 LiteLoaderCC 更新报告：他们下载了官方 macOS 和 Windows 的 20.3155.2 安装包逐一检索，模块文件和相关代码都已经没有了，上一版 20.3155.1 里还在。他们也注明，使用统计、崩溃上报等其他通道有没有变化，不在这次检查范围内。另一位开发者 Rokas 放出了开源的自查脚本 umber-finch-check，只读本机文件、不联网，能看出检查走到了哪一步。按他汇总的资料，带这个模块的版本在 12 月 15 日到 28 日之间发布，装过这些版本不等于检查运行过。",
-   "meaning": "先在桌面版里检查更新，再看版本号。自查脚本是第三方做的，不是官方工具，要装 Python 3.9 以上，运行前先看一遍代码，或者请懂的同事看。结果分四档：没有痕迹、开始过、启动过、报告已被服务器接收。日志会被清理，所以「没有痕迹」只能当参考。公司管理员可以统一推送新版本，并把「客户端收集哪些设备信息」写进软件准入的问题清单。我们没有查到 Anthropic 就此发布正式公告，哪些账号参与过测试、数据保留多久，仍然不清楚。",
-   "credibility": "报道",
+   "title": "Claude 设备检查有了官方说明：不到一成个人账号被测过，数据正在删，手机版也有类似代码",
+   "brief": "用个人账号登录过 Claude 桌面版的人，更新到新版就行，数据由官方删除，不用申请。手机版等应用商店推送更新。",
+   "what": "接昨天那条：Anthropic 在帮助中心发了说明，承认 12 月 15 日到 27 日，在 Claude 桌面版上做过一次防欺诈测试，覆盖不到 10% 的 Free、Pro、Max 和 Ultra 账号，目的是找出批量注册再转卖的账号。Team、企业版、API 账号和终端里的 Claude Code 没有参与。收集的内容因设备而异，包括机器编号和硬件序列号（先在本机转成乱码再上传）、处理器和显卡等硬件信息、系统版本、杀毒和磁盘加密状态、是否用了 VPN 或代理、时区和语言、电脑是否被远程访问或由单位管理。官方说没有读取聊天、文档和键盘输入的内容，也承认这段代码的范围「超出了测试所需」。iPhone 和安卓版里也有类似测试的代码，已经关闭，后续更新会删掉。测试数据正在删除，法律要求保留的除外。",
+   "meaning": "桌面版默认会自动更新，用 Linux 或由单位统一管理的要自己动手或找 IT。更新后核对版本号：默认的 stable 渠道是 20.3155.2，latest 渠道要 20.9373.0 以上，staggered 渠道要 19.39161.8 以上，所以看到 19 开头的号不一定是旧版。电脑里有 umber-finch 这个文件，不代表数据被收集过，官方说程序在申请检查许可时就会生成它。在公司电脑上登录过个人账号的，也可能在测试范围内，可以跟 IT 说一声。官方没有说会逐个通知被测的账号，也没给出删除完成的时间。",
+   "credibility": "官方",
    "sources": [
+    {
+     "name": "Claude 帮助中心：Removing a fraud prevention test from Claude",
+     "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    },
     {
      "name": "LiteLoaderCC 分析报告（12 月 28 日更新，中文）",
      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report"
-    },
-    {
-     "name": "GitHub：Umber-Finch-check 自查脚本",
-     "url": "https://github.com/LayoutXML/Umber-Finch-check"
     }
    ],
-   "image": "img/2026-12-29/claude.jpg",
-   "image_credit": "LiteLoaderCC 报告 12 月 28 日更新说明截图"
+   "image": "img/2026-12-29/claude_help.jpg",
+   "image_credit": "Claude 帮助中心说明截图（节选：收集过的硬件、安全设置、网络、地区、设备管理和特定工具信息）"
   },
   {
    "title": "蚂蚁数科开源文档识别模型 DT-OCR-1.0：只有 8 亿参数，能把扫描件转成文字、表格和公式",
@@ -107,10 +107,10 @@
    "image_credit": "DT-OCR 官方示例节选（处理财务报表的第一步：紫框是找出来的两张表格）"
   },
   {
-   "title": "Sand.ai 放出 MAGI-2 视频模型权重：画面和声音一起生成，但要 8 张大显存显卡，商用须先授权",
-   "brief": "个人电脑跑不动。想拿它做广告、接单或做成产品的，先发邮件要授权，生成的视频也算在内。",
-   "what": "Sand.ai 12 月 28 日开源 MAGI-2 基础模型，权重和推理代码已放上 Hugging Face 和 GitHub。它有 4820 亿参数，每次用到约 270 亿，能根据文字、首帧图片或参考素材，一次生成带声音的视频，直接输出 540p 或 720p。硬件要求很高：8 张显卡，每张约 240GB 显存，80GB 和 141GB 的卡装不下；光主模型文件就有 965GB。许可证是它自己写的，不是常见的开源许可证：非商业使用免费；任何商业用途都要先签书面授权，没有收入或用户数门槛，生成的视频拿去做广告、赚流量也算商用。未经授权，也不能用它或它生成的内容去训练别的 AI 模型。",
-   "meaning": "「权重公开」不等于「随便商用」，下载前先读许可证。短视频作者和小公司，用现成的在线视频工具更划算，也要看清那边的商用条款。学校和研究团队如果有合适的服务器，可以做非商业研究，先用 540p、12.5 帧试，计算量会小很多，但显存要求不会降。准备做成产品的，先联系官方邮箱 opensource@sand.ai 拿到书面授权，再投入开发。",
+   "title": "Sand.ai 放出 MAGI-2 视频模型权重：画面和声音一起生成，普通电脑仍跑不动，商用须先授权",
+   "brief": "最省的跑法也要一张 RTX 5090 加 300 多 GB 内存。想拿它做广告、接单或做成产品的，先发邮件要授权，生成的视频也算在内。",
+   "what": "Sand.ai 12 月 28 日开源 MAGI-2 基础模型，权重和推理代码已放上 Hugging Face 和 GitHub。它有 4820 亿参数，每次用到约 270 亿，能根据文字、首帧图片或参考素材，一次生成带声音的视频，直接输出 540p 或 720p。按官方自带的脚本跑，要 8 张约 240GB 显存的显卡，光主模型文件就有 965GB。29 日，官方说明里又加了两条省显存的路线：用 vLLM-Omni 跑压缩过的版本，8 张 80GB 的卡就行；SGLang 的文档还记录了单张 RTX 5090（32GB 显存）跑 5 秒 720p 视频，显存最高用到 28.8GB，但电脑内存要占约 337GB，生成一段要约 55 分钟，用的是社区做的压缩权重。许可证是它自己写的，不是常见的开源许可证：非商业使用免费；任何商业用途都要先签书面授权，没有收入或用户数门槛，生成的视频拿去做广告、赚流量也算商用。未经授权，也不能用它或它生成的内容去训练别的 AI 模型。",
+   "meaning": "「权重公开」不等于「随便商用」，下载前先读许可证。门槛降了，但 300 多 GB 内存仍是工作站的配置，家用电脑别试。短视频作者和小公司，用现成的在线视频工具更划算，也要看清那边的商用条款。学校和研究团队可以按 vLLM 或 SGLang 的文档，先用 2 秒的短片段试，压缩版的画质要自己和原版对比。准备做成产品的，先联系官方邮箱 opensource@sand.ai 拿到书面授权，再投入开发。",
    "credibility": "官方",
    "sources": [
     {
@@ -124,10 +124,88 @@
     {
      "name": "Sand.ai 官方公告（12 月 28 日）",
      "url": "https://x.com/SandAI_HQ/status/2137579376325886436"
+    },
+    {
+     "name": "vLLM 官方配方：MAGI-2",
+     "url": "https://recipes.vllm.ai/sand-ai/MAGI-2"
+    },
+    {
+     "name": "SGLang 官方文档：MAGI-2",
+     "url": "https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2"
     }
    ],
-   "image": "img/2026-12-29/magi.jpg",
-   "image_credit": "MAGI-2 官方说明截图（硬件要求：8 张约 240GB 显存的显卡）"
+   "image": "img/2026-12-29/magi_gpu.jpg",
+   "image_credit": "SGLang 文档截图（单张显卡跑 MAGI-2 的占用：斜杠前是显存，斜杠后是电脑内存，单位 GiB）"
+  },
+  {
+   "title": "Meta 开源拆歌模型 Stem Fission：把一首歌拆成人声、鼓、贝斯和其他乐器，8GB 显存就能试",
+   "brief": "做视频、练琴、做伴奏的人用得上，可以在自己电脑上跑。拆出来的人声和伴奏，版权仍然归原作者。",
+   "what": "Meta 把 Stem Fission 的代码和权重放上了 GitHub 和 Hugging Face，说明文档 12 月 29 日还在更新。给它一首歌，会输出四个音频文件：人声、鼓、贝斯、其他乐器。大模型要约 7GB 显存；小模型约 4GB，速度快约 40 倍，质量低一些；另有一个模型专门去掉人声里的混响。论文里做了盲听：11 个人给 10 首歌的 10 秒片段打分，它拆出的人声平均 3.89 分（满分 5 分），真正的分轨录音是 3.86 分，常用的老工具 Demucs 是 2.85 分。这项盲听只测了人声，人数也不多。代码和权重都是 MIT 许可证，可以商用。",
+   "meaning": "官方版本要在命令行里用，需要 Python 3.11 以上，建议有显卡；默认直接读 WAV，读 MP3 要另装组件。先用小模型试一首，满意再换大模型：论文写明大模型偏慢，一首 3 分钟的歌，在专业显卡 RTX PRO 6000 上拆完四轨要约 72 秒，家用显卡多半更久。项目主页有试听，可以先听效果再决定装不装。许可证管的是模型，管不了歌：拿别人的歌拆出伴奏再发布或商用，仍要先拿到歌曲授权。",
+   "credibility": "官方",
+   "sources": [
+    {
+     "name": "GitHub：facebookresearch/stem-fission",
+     "url": "https://github.com/facebookresearch/stem-fission"
+    },
+    {
+     "name": "Stem Fission 项目主页（可试听）",
+     "url": "https://stemfission.com/"
+    },
+    {
+     "name": "论文：arXiv 2612.27694",
+     "url": "https://arxiv.org/abs/2612.27694"
+    }
+   ],
+   "image": "img/2026-12-29/stem.jpg",
+   "image_credit": "Stem Fission 官方说明截图（最右一列是需要的显存，左边三行是大模型、小模型和去混响模型）"
+  },
+  {
+   "title": "蚂蚁开源语音模型 LLaDA3.0-Live：它说话时你能随时打断、改主意，中英文都支持",
+   "brief": "做语音客服、语音助手的开发者可以拿来试。普通用户可以先去官网听演示，目前没有现成的应用。",
+   "what": "蚂蚁集团 Inclusion AI 等团队 12 月 28 日发布 LLaDA3.0-Live，权重已放上 Hugging Face 和魔搭。它一边说话一边听：你插话，它会停下来；你只是「嗯」一声，它会接着说。官方演示里，它正在帮用户查杭州的演唱会，用户打断说想去北京玩四天，它就改去安排北京行程。它也能把查资料、操作电脑这类事交给别的智能体去做，同时继续和你聊。官方自测，用户插话后平均 0.6 秒停下，说完后平均 0.99 秒回应。官方也写了不足：会听错人名和数字，有时插话时机不对，方言控制的成功率只有 58.4%。",
+   "meaning": "想自己部署的，一张显卡能同时放下听和说两部分，官方在一张 H20-3e 上跑一段简短的中文回复，显存最高用到约 26.8GB，要留余量；多人同时用，官方建议两张卡。涉及姓名、电话、金额的，让它复述一遍再确认，下单、付款这类操作要由人点头。推理代码是 Apache 2.0 许可证，但模型页没有单独写明权重用什么许可证，商用前先向团队问清楚。录音和文字记录要先征得对方同意，再妥善保存。",
+   "credibility": "官方",
+   "sources": [
+    {
+     "name": "LLaDA 官方博客（12 月 28 日，可听演示）",
+     "url": "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/"
+    },
+    {
+     "name": "Hugging Face：inclusionAI/LLaDA3.0-Live",
+     "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+    },
+    {
+     "name": "GitHub：inclusionAI/LLaDA3.0-Live",
+     "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+    }
+   ],
+   "image": "img/2026-12-29/llada.jpg",
+   "image_credit": "LLaDA 官方博客演示截图（蓝色是 AI 在说，绿色是用户插话：我其实想去北京，帮我安排四天行程）"
+  },
+  {
+   "title": "Python 库 AdalFlow 九个版本被投毒：专偷 AI 密钥和云账号，卸载了还会继续运行",
+   "brief": "只影响装过 adalflow 1.1.5 到 1.1.13 的开发者。装过的先别运行 Python，按步骤清理，再换掉所有密钥。",
+   "what": "AdalFlow 是用来开发大模型应用的 Python 库。安全公司 StepSecurity 发现，北京时间 12 月 25 日早上 5 点 48 分起，不到两小时里，有人往安装包平台 PyPI 上传了 1.1.5 到 1.1.13 九个带后门的版本。只要在代码里导入它，就会偷走 AI 接口密钥、云账号、GitHub 和 SSH 密钥、浏览器数据和加密钱包，还能接收攻击者的命令。它会在 Python 目录里留下 zzzz_adlrt.pth 文件，所以卸载 adalflow 之后，每次启动 Python 或 pip，它都会再次运行。PyPI 在当天早上 8 点左右下架了这些包，GitHub 安全公告库也已收录，级别是「严重」。最后一个干净的版本是 1.1.4。攻击者怎么拿到上传权限、有多少人装过，目前都不清楚。",
+   "meaning": "先查依赖清单和安装日志里有没有 adalflow 1.1.5 到 1.1.13，间接依赖也要查，内部镜像和容器镜像里可能还留着。装过并导入过的，按这台机器已经失守处理：先断网，不要启动 Python 或 pip，用系统自带的查找命令删掉 zzzz_adlrt.pth 和 _adlrt.py，再清掉定时任务里带 # adalflow 的行；Linux 上用 root 运行过的，还要按 StepSecurity 的清单查系统服务。然后换一台干净的电脑，更换这台机器能用到的所有密钥，最后重装系统。平时装包把版本号写死，新版本放几天再用，能躲开很多这类攻击。",
+   "credibility": "报道",
+   "sources": [
+    {
+     "name": "StepSecurity 分析报告（12 月 24 日发布，25 日更新）",
+     "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+    },
+    {
+     "name": "GitHub 安全公告 GHSA-6vh8-p8w5-5x5q",
+     "url": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q"
+    },
+    {
+     "name": "AdalFlow 仓库：问题 #532",
+     "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/532"
+    }
+   ],
+   "image": "img/2026-12-29/adalflow.jpg",
+   "image_credit": "StepSecurity 报告截图（第一行是带后门的九个版本，最后一行 1.1.4 是干净的）"
   }
- ]
+ ],
+ "updated": "20:38"
 }
